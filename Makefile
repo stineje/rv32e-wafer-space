@@ -4,15 +4,17 @@ UART_DIVISOR ?= 27
 
 CC = $(CROSS_COMPILE)gcc
 OBJCOPY = $(CROSS_COMPILE)objcopy
+OBJDUMP = $(CROSS_COMPILE)objdump
 SIZE = $(CROSS_COMPILE)size
 
 BUILD := build
 ELF := $(BUILD)/monitor.elf
 BIN := $(BUILD)/monitor.bin
 ROM := $(BUILD)/wally_monitor_rom.sv
+DISASSEMBLY := $(BUILD)/monitor.objdump
 
-.PHONY: all size clean FORCE
-all: $(ROM)
+.PHONY: all size objdump clean FORCE
+all: $(ROM) $(DISASSEMBLY)
 
 $(BUILD):
 	mkdir -p $@
@@ -35,6 +37,12 @@ $(ROM): $(BIN) rtl/wally_monitor_rom.sv.in tools/make_rom.py FORCE
 size: $(BIN)
 	$(SIZE) -A $(ELF)
 	wc -c $(BIN)
+
+objdump: $(DISASSEMBLY)
+	@printf 'Wrote %s\n' "$(DISASSEMBLY)"
+
+$(DISASSEMBLY): $(ELF) FORCE
+	$(OBJDUMP) -d $< > $@
 
 clean:
 	rm -rf $(BUILD)
