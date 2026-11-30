@@ -1,0 +1,40 @@
+CROSS_COMPILE ?= riscv64-unknown-elf-
+PYTHON ?= python3
+UART_DIVISOR ?= 27
+
+CC = $(CROSS_COMPILE)gcc
+OBJCOPY = $(CROSS_COMPILE)objcopy
+SIZE = $(CROSS_COMPILE)size
+
+BUILD := build
+ELF := $(BUILD)/monitor.elf
+BIN := $(BUILD)/monitor.bin
+ROM := $(BUILD)/wally_monitor_rom.sv
+
+.PHONY: all size clean FORCE
+all: $(ROM)
+
+$(BUILD):
+	mkdir -p $@
+
+# Recompile the small image so command-line divisor and tool changes apply.
+FORCE:
+
+$(ELF): firmware/start.S firmware/monitor.c firmware/rom.ld Makefile FORCE | $(BUILD)
+	$(PYTHON) -c 'import sys; n = int(sys.argv[1], 0); sys.exit(0 if 1 <= n <= 65535 else "UART_DIVISOR must be 1–65535")' "$(UART_DIVISOR)"
+	$(CC) -march=rv32e -mabi=ilp32e -mno-relax -msmall-data-limit=0 \
+	    -Os -ffreestanding -nostdlib -DUART_DIVISOR=$(UART_DIVISOR) \
+	    -Wl,-T,firmware/rom.ld firmware/start.S firmware/monitor.c -o $@
+
+$(BIN): $(ELF) FORCE
+	$(OBJCOPY) -O binary $< $@
+
+$(ROM): $(BIN) rtl/wally_monitor_rom.sv.in tools/make_rom.py FORCE
+	$(PYTHON) tools/make_rom.py $(BIN) rtl/wally_monitor_rom.sv.in $@
+
+size: $(BIN)
+	$(SIZE) -A $(ELF)
+	wc -c $(BIN)
+
+clean:
+	rm -rf $(BUILD)
