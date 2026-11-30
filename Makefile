@@ -1,6 +1,7 @@
 CROSS_COMPILE ?= riscv64-unknown-elf-
 PYTHON ?= python3
 UART_DIVISOR ?= 27
+ARTY_UART_DIVISOR ?= 65
 
 CC = $(CROSS_COMPILE)gcc
 OBJCOPY = $(CROSS_COMPILE)objcopy
@@ -13,8 +14,12 @@ BIN := $(BUILD)/monitor.bin
 ROM := $(BUILD)/wally_monitor_rom.sv
 DISASSEMBLY := $(BUILD)/monitor.objdump
 
-.PHONY: all size objdump clean FORCE
+.PHONY: all arty-a7 size objdump clean FORCE
 all: $(ROM) $(DISASSEMBLY)
+
+# Wally Arty A7 at 20 MHz, UART_PRESCALE=1, terminal at 9600 baud.
+arty-a7:
+	$(MAKE) BUILD=$(BUILD)/arty-a7 UART_DIVISOR=$(ARTY_UART_DIVISOR) all
 
 $(BUILD):
 	mkdir -p $@

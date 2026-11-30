@@ -138,12 +138,45 @@ the board's serial bridge and use 8N1, local echo off, and CR or CRLF.
    the UART sends the startup banner and `>`. A testbench that holds RX
    high can check startup output. To enter commands, drive RX with the
    matching serial timing.
-2. For an FPGA build, select the RV32E monitor configuration and ensure the
-   board wrapper matches its 32-bit bus ports. Wally FPGA scripts that
-   select a board-specific RV64 configuration need a separate RV32E build
-   setup for that board.
-3. After reset, type `HELP`. Then enter `BF 80000000 80000003 A5` followed
+2. After reset, type `HELP`. Then enter `BF 80000000 80000003 A5` followed
    by `MD 80000000 80000003`. The dump should show four `A5` bytes.
+
+## Arty A7-100T
+
+The [Wally Arty A7 generator](https://github.com/openhwfoundation/cvw/blob/main/fpga/generator/Makefile)
+selects `xc7a100tcsg324-1` and a 20 MHz system clock. With an RV32E
+configuration that uses `UART_PRESCALE = 1` and feeds PCLK from that
+system clock, build the monitor and set the serial terminal to 9600 baud.
+
+```sh
+make arty-a7
+```
+
+Use `build/arty-a7/wally_monitor_rom.sv` for the board build. This target
+also produces the Arty ELF, binary, and objdump in the same directory.
+Use `make arty-a7 ARTY_UART_DIVISOR=<integer>` for a different UART clock
+or prescale. The default divisor is 65, which gives about 9615 baud.
+
+Wally's stock Arty target uses the
+[RV64GC-derived FPGA configuration](https://github.com/openhwfoundation/cvw/blob/main/config/derivlist.txt).
+For the RV32E monitor, use an Arty top level that instantiates the
+RV32E-configured Wally SoC and reuses the board clock, reset, and USB-UART
+constraints. For first bring-up, use internal RAM for the monitor stack
+and application region. This design needs no DDR or SD interface.
+The `arty-a7` target here generates the ROM and firmware artifacts.
+Bitstream generation requires the RV32E board integration in Vivado.
+
+## Silicon
+
+Use the same `wally_monitor_rom` interface and address map with the
+RV32E Wally SoC. Build with `make UART_DIVISOR=<integer>` using the planned
+silicon UART clock and prescale. Add `build/wally_monitor_rom.sv` to the
+synthesis source list. The ROM contents are HDL constants, so the
+synthesis flow can implement them as logic. If your flow uses a ROM macro,
+preserve the AHB data-phase timing and use the little-endian words from
+`build/monitor.bin`. Back the stack and application region with SRAM
+and connect UART TX and RX through the chip's pad ring. A ROM image with
+fixed contents should be verified against the firmware before tapeout.
 
 The firmware build and generated ROM are checked. Full Wally simulation
 and FPGA bring-up depend on the target checkout and board.
