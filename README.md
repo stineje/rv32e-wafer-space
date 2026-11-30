@@ -1,6 +1,9 @@
 # CV-Wally RV32E serial monitor ROM
 
-The included `rtl/wally_monitor_rom.sv` embeds the monitor with UART divisor 27.
+A BUFFALO-style monitor inspired by the Motorola 68HC11. Built by James
+Stine, Maryam Shahangian, and Landon Burleson at the University of
+Nebraska-Lincoln. The included `rtl/wally_monitor_rom.sv` embeds the
+monitor with UART divisor 27.
 At the `>` prompt, type `HELP` or `?`. Commands are case-insensitive and
 numbers are hexadecimal. Configure the terminal to send CR or CRLF.
 
@@ -60,15 +63,48 @@ also produces `build/monitor.elf`, `build/monitor.bin`, and the disassembly
 in `build/monitor.objdump`. Use `make objdump` to generate just the disassembly
 and its input ELF.
 
-## Connect to CV-Wally
+## Connect to CV-Wally RV32E
 
-In the RV32E configuration, enable `BOOTROM_SUPPORTED` and `UART_SUPPORTED`,
-and set `RESET_VECTOR` and `BOOTROM_BASE` to `64'h00001000`. Use the 4 KiB
-ROM range and map at least 4 KiB of writable RAM at `0x80000000`. Startup
-sets the stack pointer to `0x80001000`.
+### 1. Select the ROM image
 
-In the RV32E build's boot ROM branch of `src/uncore/uncore.sv`, replace
-the existing boot ROM instance with the following.
+Use the checked-in `rtl/wally_monitor_rom.sv` to try the default firmware.
+For a different UART divisor or changes to `monitor.c`, run
+`make UART_DIVISOR=<divisor>` with the actual integer divisor substituted,
+then use `build/wally_monitor_rom.sv`.
+
+Copy the selected file to `src/uncore/wally_monitor_rom.sv` in your Wally
+checkout. If your simulator or FPGA project uses an explicit RTL file list,
+add that path. Include one copy of the module in the build.
+
+### 2. Configure the boot address and UART
+
+Start with Wally's RV32E configuration in `config/rv32e/config.vh`. If your
+checkout supports named variants, copy it to a separate configuration such
+as `config/rv32e_monitor/config.vh` and select that variant in your build.
+Use the following settings.
+
+| Config setting | Value |
+| --- | --- |
+| `RESET_VECTOR` | `64'h00001000` |
+| `BOOTROM_SUPPORTED` | `1` |
+| `BOOTROM_BASE` | `64'h00001000` |
+| `BOOTROM_RANGE` | `64'h00000FFF` |
+| `BOOTROM_PRELOAD` | `0` |
+| `UART_SUPPORTED` | `1` |
+| `UART_BASE` | `64'h10000000` |
+
+Keep the AHB bus enabled and make sure there are at least 4 KiB of
+physically backed writable RAM at `0x80000000`. Startup sets the stack
+pointer to `0x80001000` and uses RAM below that address. If your Wally
+revision sizes its backing array separately from the address decoder,
+check both.
+
+### 3. Connect the AHB ROM
+
+In `src/uncore/uncore.sv`, use this instance in place of `rom_ahb` for
+the monitor configuration's boot ROM branch. Keep the existing boot ROM
+address decode and response mux. The port names below match Wally checkouts
+with `HSELBootRom` and `HREADBootRom` signals in the uncore.
 
 ```systemverilog
 wally_monitor_rom bootrom (
@@ -84,6 +120,30 @@ wally_monitor_rom bootrom (
 );
 ```
 
-Set `UART_DIVISOR` for your UART clock, Wally's UART prescale, and your
-terminal's baud rate. Connect UART TX/RX and use 8 data bits, no parity,
-one stop bit, and local echo off.
+The ROM is 32 bits wide. For a shared uncore used by other configurations,
+select this instance only for the RV32E monitor build and keep the stock
+ROM path for other builds. If a testbench loads ROM through a hierarchical
+reference to the original `rom_ahb` memory, keep that path available for
+the tests that use it.
+
+### 4. Check boot and the console
+
+For a Wally UART that uses a prescale of `2^UART_PRESCALE` and 16×
+oversampling, start with the nearest integer to
+`PCLK / (baud × 16 × 2^UART_PRESCALE)`. For example, with a 100 MHz PCLK,
+prescale 1, and 115200 baud, use divisor 27. Route UART TX and RX through
+the board's serial bridge and use 8N1, local echo off, and CR or CRLF.
+
+1. In simulation, check that the first fetch is at `0x00001000` and that
+   the UART sends the startup banner and `>`. A testbench that holds RX
+   high can check startup output. To enter commands, drive RX with the
+   matching serial timing.
+2. For an FPGA build, select the RV32E monitor configuration and ensure the
+   board wrapper matches its 32-bit bus ports. Wally FPGA scripts that
+   select a board-specific RV64 configuration need a separate RV32E build
+   setup for that board.
+3. After reset, type `HELP`. Then enter `BF 80000000 80000003 A5` followed
+   by `MD 80000000 80000003`. The dump should show four `A5` bytes.
+
+The firmware build and generated ROM are checked. Full Wally simulation
+and FPGA bring-up depend on the target checkout and board.
