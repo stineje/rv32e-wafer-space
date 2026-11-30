@@ -254,7 +254,11 @@ void monitor(unsigned baud_divisor)
 {
     uart_init(baud_divisor);
     UART(2) = 0x07; // Enable and clear both UART FIFOs.
-    print("\r\nCV-Wally RV32E Monitor\r\n");
+    print("\r\nCV-Wally RV32E Monitor\r\n"
+          "Inspired by the Motorola 68HC11 BUFFALO monitor.\r\n"
+          "Built by James Stine, Maryam Shahangian, and Landon Burleson\r\n"
+          "University of Nebraska-Lincoln\r\n"
+          "Type HELP for commands.\r\n\r\n");
     unsigned entry = RAM_BEGIN;
 
     for (;;) {

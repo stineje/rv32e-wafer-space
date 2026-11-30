@@ -274,7 +274,7 @@ Disassembly of section .text:
     13d0:	800007b7          	lui	a5,0x80000
     13d4:	00f12423          	sw	a5,8(sp)
     13d8:	00002537          	lui	a0,0x2
-    13dc:	b7850513          	addi	a0,a0,-1160 # 1b78 <monitor+0x7f8>
+    13dc:	c2450513          	addi	a0,a0,-988 # 1c24 <monitor+0x8a4>
     13e0:	00000097          	auipc	ra,0x0
     13e4:	c78080e7          	jalr	-904(ra) # 1058 <print>
     13e8:	02c10413          	addi	s0,sp,44
@@ -309,19 +309,19 @@ Disassembly of section .text:
     145c:	00054783          	lbu	a5,0(a0)
     1460:	00078c63          	beqz	a5,1478 <monitor+0xf8>
     1464:	00002537          	lui	a0,0x2
-    1468:	b7c50513          	addi	a0,a0,-1156 # 1b7c <monitor+0x7fc>
+    1468:	c2850513          	addi	a0,a0,-984 # 1c28 <monitor+0x8a8>
     146c:	00000097          	auipc	ra,0x0
     1470:	bec080e7          	jalr	-1044(ra) # 1058 <print>
     1474:	f65ff06f          	j	13d8 <monitor+0x58>
     1478:	00012503          	lw	a0,0(sp)
     147c:	000025b7          	lui	a1,0x2
-    1480:	b8858593          	addi	a1,a1,-1144 # 1b88 <monitor+0x808>
+    1480:	c3458593          	addi	a1,a1,-972 # 1c34 <monitor+0x8b4>
     1484:	00000097          	auipc	ra,0x0
     1488:	c70080e7          	jalr	-912(ra) # 10f4 <same>
     148c:	00051e63          	bnez	a0,14a8 <monitor+0x128>
     1490:	00012503          	lw	a0,0(sp)
     1494:	000025b7          	lui	a1,0x2
-    1498:	b9058593          	addi	a1,a1,-1136 # 1b90 <monitor+0x810>
+    1498:	c3c58593          	addi	a1,a1,-964 # 1c3c <monitor+0x8bc>
     149c:	00000097          	auipc	ra,0x0
     14a0:	c58080e7          	jalr	-936(ra) # 10f4 <same>
     14a4:	02050263          	beqz	a0,14c8 <monitor+0x148>
@@ -329,13 +329,13 @@ Disassembly of section .text:
     14ac:	0007c783          	lbu	a5,0(a5)
     14b0:	00079c63          	bnez	a5,14c8 <monitor+0x148>
     14b4:	00002537          	lui	a0,0x2
-    14b8:	b9450513          	addi	a0,a0,-1132 # 1b94 <monitor+0x814>
+    14b8:	c4050513          	addi	a0,a0,-960 # 1c40 <monitor+0x8c0>
     14bc:	00000097          	auipc	ra,0x0
     14c0:	b9c080e7          	jalr	-1124(ra) # 1058 <print>
     14c4:	1880006f          	j	164c <monitor+0x2cc>
     14c8:	00012503          	lw	a0,0(sp)
     14cc:	000025b7          	lui	a1,0x2
-    14d0:	c6058593          	addi	a1,a1,-928 # 1c60 <monitor+0x8e0>
+    14d0:	d0c58593          	addi	a1,a1,-756 # 1d0c <monitor+0x98c>
     14d4:	00000097          	auipc	ra,0x0
     14d8:	c20080e7          	jalr	-992(ra) # 10f4 <same>
     14dc:	04050063          	beqz	a0,151c <monitor+0x19c>
@@ -356,7 +356,7 @@ Disassembly of section .text:
     1518:	0e051a63          	bnez	a0,160c <monitor+0x28c>
     151c:	00012503          	lw	a0,0(sp)
     1520:	000025b7          	lui	a1,0x2
-    1524:	c6458593          	addi	a1,a1,-924 # 1c64 <monitor+0x8e4>
+    1524:	d1058593          	addi	a1,a1,-752 # 1d10 <monitor+0x990>
     1528:	00000097          	auipc	ra,0x0
     152c:	bcc080e7          	jalr	-1076(ra) # 10f4 <same>
     1530:	1e050863          	beqz	a0,1720 <monitor+0x3a0>
@@ -386,7 +386,7 @@ Disassembly of section .text:
     1590:	00000097          	auipc	ra,0x0
     1594:	b8c080e7          	jalr	-1140(ra) # 111c <show_hex>
     1598:	00002537          	lui	a0,0x2
-    159c:	c6850513          	addi	a0,a0,-920 # 1c68 <monitor+0x8e8>
+    159c:	d1450513          	addi	a0,a0,-748 # 1d14 <monitor+0x994>
     15a0:	00000097          	auipc	ra,0x0
     15a4:	ab8080e7          	jalr	-1352(ra) # 1058 <print>
     15a8:	01800593          	li	a1,24
@@ -399,7 +399,7 @@ Disassembly of section .text:
     15c4:	00000097          	auipc	ra,0x0
     15c8:	acc080e7          	jalr	-1332(ra) # 1090 <token>
     15cc:	000025b7          	lui	a1,0x2
-    15d0:	c6c58593          	addi	a1,a1,-916 # 1c6c <monitor+0x8ec>
+    15d0:	d1858593          	addi	a1,a1,-744 # 1d18 <monitor+0x998>
     15d4:	00050413          	mv	s0,a0
     15d8:	00000097          	auipc	ra,0x0
     15dc:	b1c080e7          	jalr	-1252(ra) # 10f4 <same>
@@ -479,13 +479,13 @@ Disassembly of section .text:
     1704:	00f48023          	sb	a5,0(s1)
     1708:	ee5ff06f          	j	15ec <monitor+0x26c>
     170c:	00002537          	lui	a0,0x2
-    1710:	c7050513          	addi	a0,a0,-912 # 1c70 <monitor+0x8f0>
+    1710:	d1c50513          	addi	a0,a0,-740 # 1d1c <monitor+0x99c>
     1714:	00000097          	auipc	ra,0x0
     1718:	944080e7          	jalr	-1724(ra) # 1058 <print>
     171c:	e4dff06f          	j	1568 <monitor+0x1e8>
     1720:	00012503          	lw	a0,0(sp)
     1724:	000025b7          	lui	a1,0x2
-    1728:	c8858593          	addi	a1,a1,-888 # 1c88 <monitor+0x908>
+    1728:	d3458593          	addi	a1,a1,-716 # 1d34 <monitor+0x9b4>
     172c:	00000097          	auipc	ra,0x0
     1730:	9c8080e7          	jalr	-1592(ra) # 10f4 <same>
     1734:	08050263          	beqz	a0,17b8 <monitor+0x438>
@@ -523,7 +523,7 @@ Disassembly of section .text:
     17b4:	e99ff06f          	j	164c <monitor+0x2cc>
     17b8:	00012503          	lw	a0,0(sp)
     17bc:	000025b7          	lui	a1,0x2
-    17c0:	c8c58593          	addi	a1,a1,-884 # 1c8c <monitor+0x90c>
+    17c0:	d3858593          	addi	a1,a1,-712 # 1d38 <monitor+0x9b8>
     17c4:	00000097          	auipc	ra,0x0
     17c8:	930080e7          	jalr	-1744(ra) # 10f4 <same>
     17cc:	00a12623          	sw	a0,12(sp)
@@ -533,14 +533,14 @@ Disassembly of section .text:
     17dc:	00078e63          	beqz	a5,17f8 <monitor+0x478>
     17e0:	00412503          	lw	a0,4(sp)
     17e4:	000025b7          	lui	a1,0x2
-    17e8:	c9458593          	addi	a1,a1,-876 # 1c94 <monitor+0x914>
+    17e8:	d4058593          	addi	a1,a1,-704 # 1d40 <monitor+0x9c0>
     17ec:	00000097          	auipc	ra,0x0
     17f0:	908080e7          	jalr	-1784(ra) # 10f4 <same>
     17f4:	28050663          	beqz	a0,1a80 <monitor+0x700>
     17f8:	00044783          	lbu	a5,0(s0)
     17fc:	28079263          	bnez	a5,1a80 <monitor+0x700>
     1800:	00002537          	lui	a0,0x2
-    1804:	c9850513          	addi	a0,a0,-872 # 1c98 <monitor+0x918>
+    1804:	d4450513          	addi	a0,a0,-700 # 1d44 <monitor+0x9c4>
     1808:	00000097          	auipc	ra,0x0
     180c:	850080e7          	jalr	-1968(ra) # 1058 <print>
     1810:	00000593          	li	a1,0
@@ -573,7 +573,7 @@ Disassembly of section .text:
     187c:	02f76e63          	bltu	a4,a5,18b8 <monitor+0x538>
     1880:	00002737          	lui	a4,0x2
     1884:	00279793          	slli	a5,a5,0x2
-    1888:	d1470713          	addi	a4,a4,-748 # 1d14 <monitor+0x994>
+    1888:	dc070713          	addi	a4,a4,-576 # 1dc0 <monitor+0xa40>
     188c:	00e787b3          	add	a5,a5,a4
     1890:	0007a783          	lw	a5,0(a5)
     1894:	00078067          	jr	a5
@@ -675,7 +675,7 @@ Disassembly of section .text:
     1a14:	ead762e3          	bltu	a4,a3,18b8 <monitor+0x538>
     1a18:	04059e63          	bnez	a1,1a74 <monitor+0x6f4>
     1a1c:	00002537          	lui	a0,0x2
-    1a20:	cc050513          	addi	a0,a0,-832 # 1cc0 <monitor+0x940>
+    1a20:	d6c50513          	addi	a0,a0,-660 # 1d6c <monitor+0x9ec>
     1a24:	fffff097          	auipc	ra,0xfffff
     1a28:	634080e7          	jalr	1588(ra) # 1058 <print>
     1a2c:	00048513          	mv	a0,s1
@@ -697,23 +697,23 @@ Disassembly of section .text:
     1a6c:	00140413          	addi	s0,s0,1
     1a70:	da9ff06f          	j	1818 <monitor+0x498>
     1a74:	00002537          	lui	a0,0x2
-    1a78:	cc850513          	addi	a0,a0,-824 # 1cc8 <monitor+0x948>
+    1a78:	d7450513          	addi	a0,a0,-652 # 1d74 <monitor+0x9f4>
     1a7c:	a41ff06f          	j	14bc <monitor+0x13c>
     1a80:	00012503          	lw	a0,0(sp)
     1a84:	000025b7          	lui	a1,0x2
-    1a88:	cdc58593          	addi	a1,a1,-804 # 1cdc <monitor+0x95c>
+    1a88:	d8858593          	addi	a1,a1,-632 # 1d88 <monitor+0xa08>
     1a8c:	fffff097          	auipc	ra,0xfffff
     1a90:	668080e7          	jalr	1640(ra) # 10f4 <same>
     1a94:	02051a63          	bnez	a0,1ac8 <monitor+0x748>
     1a98:	00012503          	lw	a0,0(sp)
     1a9c:	000025b7          	lui	a1,0x2
-    1aa0:	ce058593          	addi	a1,a1,-800 # 1ce0 <monitor+0x960>
+    1aa0:	d8c58593          	addi	a1,a1,-628 # 1d8c <monitor+0xa0c>
     1aa4:	fffff097          	auipc	ra,0xfffff
     1aa8:	650080e7          	jalr	1616(ra) # 10f4 <same>
     1aac:	00051e63          	bnez	a0,1ac8 <monitor+0x748>
     1ab0:	00012503          	lw	a0,0(sp)
     1ab4:	000025b7          	lui	a1,0x2
-    1ab8:	ce458593          	addi	a1,a1,-796 # 1ce4 <monitor+0x964>
+    1ab8:	d9058593          	addi	a1,a1,-624 # 1d90 <monitor+0xa10>
     1abc:	fffff097          	auipc	ra,0xfffff
     1ac0:	638080e7          	jalr	1592(ra) # 10f4 <same>
     1ac4:	02050663          	beqz	a0,1af0 <monitor+0x770>
@@ -728,7 +728,7 @@ Disassembly of section .text:
     1ae8:	6d8080e7          	jalr	1752(ra) # 11bc <hex>
     1aec:	00051c63          	bnez	a0,1b04 <monitor+0x784>
     1af0:	00002537          	lui	a0,0x2
-    1af4:	cec50513          	addi	a0,a0,-788 # 1cec <monitor+0x96c>
+    1af4:	d9850513          	addi	a0,a0,-616 # 1d98 <monitor+0xa18>
     1af8:	9c5ff06f          	j	14bc <monitor+0x13c>
     1afc:	00812783          	lw	a5,8(sp)
     1b00:	02f12023          	sw	a5,32(sp)
@@ -744,7 +744,7 @@ Disassembly of section .text:
     1b28:	fcf474e3          	bgeu	s0,a5,1af0 <monitor+0x770>
     1b2c:	00012503          	lw	a0,0(sp)
     1b30:	000025b7          	lui	a1,0x2
-    1b34:	ce458593          	addi	a1,a1,-796 # 1ce4 <monitor+0x964>
+    1b34:	d9058593          	addi	a1,a1,-624 # 1d90 <monitor+0xa10>
     1b38:	fffff097          	auipc	ra,0xfffff
     1b3c:	5bc080e7          	jalr	1468(ra) # 10f4 <same>
     1b40:	00050663          	beqz	a0,1b4c <monitor+0x7cc>
