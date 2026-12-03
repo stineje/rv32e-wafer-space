@@ -30,3 +30,9 @@ monitor-batch: monitor-build
 
 monitor-gui: monitor-build
 	"$(VSIM)" -gui -voptargs=+acc -onfinish stop work.tb_monitor +uart_input=$(UART_INPUT) +cycles_per_bit=$(CYCLES_PER_BIT) +max_cycles=$(MAX_CYCLES) $(CHECK) -do 'add wave sim:/tb_monitor/clk sim:/tb_monitor/reset sim:/tb_monitor/rx sim:/tb_monitor/tx; run -all'
+
+.PHONY: clean
+
+clean:
+	rm -rf build work
+	rm -f transcript vsim.wlf modelsim.ini
