@@ -90,30 +90,129 @@ make -C sim run-wally SIMULATOR=verilator
 3. Check for an accepted store to the address of the ELF's `tohost` symbol. Assert pass for `1`, fail for `3`, and fail on a cycle timeout. Use the bus handshake if the core has one.
 4. Give the new bench its own target, for example `make -C sim run-dut`. Keep `run-wally` for the reference run.
 
-The starter includes the Wally target. The DUT target depends on your core's ports and memory map. The Make commands were checked with a dry run. ELF compilation and HDL simulation were unavailable here.
+The starter includes the Wally smoke-test target. The dedicated monitor simulation below is a separate test of the monitor ROM and UART on Wally.
 
-## Monitor ROM simulation (Questa)
+## 7. Monitor ROM simulation (Questa)
 
-Source Wally's setup.sh first. From the repository root:
+The dedicated `tb_monitor` testbench boots the checked-in monitor ROM at
+`0x1000` and exercises the UART and RAM through the RV32E SoC. The preparation
+script generates local configuration and uncore overrides in `sim/build/monitor/`
+without modifying the external Wally checkout.
 
-```
+From the repository root, after sourcing Wally's `setup.sh`:
+
+```bash
 make -C sim monitor-batch
+```
+
+This runs Questa in command-line mode (`vsim -c`), without opening the GUI.
+To inspect waveforms instead:
+
+```bash
 make -C sim monitor-gui
 ```
 
-The dedicated bench boots the checked-in ROM at 0x1000 and drives real UART
-8N1 pins. The default script checks the banner and four A5 bytes in RAM.
-It waits for a prompt before each command. Batch mode logs to
-`sim/build/monitor/batch.log` and returns failure on timeout or missing checks.
-The GUI runs the same script and stops for waveform inspection.
+### Default regression
 
-Use `make -C sim monitor-batch UART_INPUT=tests/my_commands.txt CHECK=`
-for custom one-line commands that return to the prompt. LOAD/MM/GO need a
-more specialized interaction script; live keyboard input is not implemented.
-Default timing is divisor 27, prescale 1, 16x oversampling (864 clocks/bit).
-Override CYCLES_PER_BIT if needed. MAX_CYCLES controls the timeout.
+The file `sim/tests/monitor_commands.txt` contains:
 
-The preparation script generates local config and uncore overrides under
-build/monitor without editing the Wally checkout. It targets the current
-parameterized CVW SoC interface; older checkouts may need compiler file-list
-or port changes. Questa runtime verification has not been performed here.
+```text
+HELP
+BF 80000000 80000003 A5
+MD 80000000 80000003
+```
+
+The testbench waits for the monitor prompt before sending each command using
+8N1 UART signaling. It checks the startup banner and the expected RAM dump.
+The expected output includes:
+
+```text
+CV-Wally RV32E Monitor
+> HELP
+...
+> BF 80000000 80000003 A5
+> MD 80000000 80000003
+80000000  A5 A5 A5 A5
+> 
+MONITOR PASS
+```
+
+The batch transcript is saved in `sim/build/monitor/batch.log`. The batch Tcl
+script checks the testbench's `passed` flag and should return exit status zero
+on success and nonzero on failure. Check the shell status immediately after Make:
+
+```bash
+echo $?
+```
+
+### Configuration
+
+| Make variable | Default | Purpose |
+|---|---|---|
+| `VSIM` | `vsim` | Questa executable |
+| `UART_INPUT` | `tests/monitor_commands.txt` | Command file relative to `sim/` |
+| `CYCLES_PER_BIT` | `864` | UART bit duration in clock cycles |
+| `MAX_CYCLES` | `10000000` | Simulation timeout in clock cycles |
+| `CHECK` | `+check_dump` | Enable expected A5 memory-dump check |
+
+The testbench clock period is 10 ns (100 MHz). At 864 clocks per UART bit,
+the simulated baud rate is approximately 115,741 bits/s.
+
+For a custom command file that returns to the monitor prompt:
+
+```bash
+make -C sim monitor-batch UART_INPUT=tests/my_commands.txt CHECK=
+```
+
+`LOAD`, `MM`, and `GO` may require specialized interaction scripts. Live
+keyboard input is not implemented.
+
+### Testbench compatibility and warning cleanup
+
+The tested Wally SoC interface has 34 ports. Remove the obsolete `.TIMECLK(clk)`
+connection from `tb/tb_monitor.sv` for this interface. Explicitly leave unused
+peripheral and external AHB outputs open with named connections such as
+`.PWMGPIO()` and `.HADDR()`. Preserve the existing input tie-offs and UART
+connections. Check port directions when using a different Wally revision.
+
+To avoid duplicate UART console output in the tested configuration, disable
+`$write("%c",c);` in the testbench receiver while preserving its UART decoding,
+banner detection, prompt counting, and memory-dump checks.
+
+The batch target currently uses `-voptargs=+acc` and `-onfinish stop` so the
+Tcl script can inspect `sim:/tb_monitor/passed` after the testbench finishes.
+Removing `+acc` may improve speed, but is not yet verified; restore it if the
+flag is no longer visible. Retain full visibility for GUI debugging.
+
+### Verified regression results
+
+Questa 2024.3_5, Linux, December 2, 2026, after the port cleanup:
+
+| Metric | Result |
+|---|---|
+| Compilation errors / warnings | 0 / 0 |
+| Simulation errors / warnings | 0 / 1 |
+| Simulated time | 42,287,730 ns (42.28773 ms) |
+| Equivalent clock periods | 4,228,773 |
+| Questa elapsed wall time | 37 s |
+| Regression | PASS |
+
+The remaining counted warning is `vopt-10587` due to `+acc`. The Siemens
+license-variable migration notice is separate; consult the license administrator
+before changing to `SALT_LICENSE_SERVER`. These timings describe simulation,
+not measured silicon performance or instruction throughput.
+
+### Cleaning generated files
+
+If the local `sim/Makefile` does not yet contain a clean target, add:
+
+```makefile
+.PHONY: clean
+clean:
+	rm -rf build work
+	rm -f transcript vsim.wlf
+```
+
+Then run `make -C sim clean` from the repository root. This removes generated
+simulation files and the smoke-test ELF, but preserves the checked-in monitor ROM
+and source files. Preserve any site-specific `modelsim.ini` configuration.
