@@ -91,3 +91,29 @@ make -C sim run-wally SIMULATOR=verilator
 4. Give the new bench its own target, for example `make -C sim run-dut`. Keep `run-wally` for the reference run.
 
 The starter includes the Wally target. The DUT target depends on your core's ports and memory map. The Make commands were checked with a dry run. ELF compilation and HDL simulation were unavailable here.
+
+## Monitor ROM simulation (Questa)
+
+Source Wally's setup.sh first. From the repository root:
+
+```
+make -C sim monitor-batch
+make -C sim monitor-gui
+```
+
+The dedicated bench boots the checked-in ROM at 0x1000 and drives real UART
+8N1 pins. The default script checks the banner and four A5 bytes in RAM.
+It waits for a prompt before each command. Batch mode logs to
+`sim/build/monitor/batch.log` and returns failure on timeout or missing checks.
+The GUI runs the same script and stops for waveform inspection.
+
+Use `make -C sim monitor-batch UART_INPUT=tests/my_commands.txt CHECK=`
+for custom one-line commands that return to the prompt. LOAD/MM/GO need a
+more specialized interaction script; live keyboard input is not implemented.
+Default timing is divisor 27, prescale 1, 16x oversampling (864 clocks/bit).
+Override CYCLES_PER_BIT if needed. MAX_CYCLES controls the timeout.
+
+The preparation script generates local config and uncore overrides under
+build/monitor without editing the Wally checkout. It targets the current
+parameterized CVW SoC interface; older checkouts may need compiler file-list
+or port changes. Questa runtime verification has not been performed here.

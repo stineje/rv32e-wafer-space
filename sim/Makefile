@@ -13,3 +13,20 @@ $(ELF): tests/smoke.S link/wally-rv32e.ld
 
 run-wally: $(ELF)
 	"$(WSIM)" rv32e "$(abspath $(ELF))" --sim "$(SIMULATOR)"
+
+VSIM ?= vsim
+UART_INPUT ?= tests/monitor_commands.txt
+CYCLES_PER_BIT ?= 864
+MAX_CYCLES ?= 10000000
+CHECK ?= +check_dump
+.PHONY: monitor-build monitor-batch monitor-gui
+monitor-build:
+	@test -n "$(WALLY)" || { echo 'Source Wally setup.sh first'; exit 1; }
+	python3 questa/prepare.py "$(WALLY)"
+	"$(VSIM)" -c -do questa/compile.do
+
+monitor-batch: monitor-build
+	"$(VSIM)" -c -voptargs=+acc -onfinish stop work.tb_monitor +batch +uart_input=$(UART_INPUT) +cycles_per_bit=$(CYCLES_PER_BIT) +max_cycles=$(MAX_CYCLES) $(CHECK) -l build/monitor/batch.log -do questa/run_batch.do
+
+monitor-gui: monitor-build
+	"$(VSIM)" -gui -voptargs=+acc -onfinish stop work.tb_monitor +uart_input=$(UART_INPUT) +cycles_per_bit=$(CYCLES_PER_BIT) +max_cycles=$(MAX_CYCLES) $(CHECK) -do 'add wave sim:/tb_monitor/clk sim:/tb_monitor/reset sim:/tb_monitor/rx sim:/tb_monitor/tx; run -all'
