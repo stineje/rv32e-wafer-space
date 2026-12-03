@@ -13,8 +13,32 @@ module tb_monitor;
   always #5 clk = ~clk;
   wallypipelinedsoc #(P) dut (
     .clk, .reset_ext, .reset, .HRDATAEXT('0), .HREADYEXT(1'b1),
-    .HRESPEXT(1'b0), .ExternalStall(1'b0), .TIMECLK(clk),
-    .GPIOIN('0), .UARTSin(rx), .UARTSout(tx), .SPIIn(1'b1), .SDCIn(1'b1)
+    .HRESPEXT(1'b0), .ExternalStall(1'b0), 
+    .GPIOIN('0), .UARTSin(rx), .UARTSout(tx), .SPIIn(1'b1), .SDCIn(1'b1),
+
+    // Unused peripheral outputs
+    .PWMGPIO(),
+    .SDCCLK(),
+    .SDCCS(),
+    .SDCCmd(),
+    .SPICLK(),
+    .SPICS(),
+    .SPIOut(),
+    .GPIOEN(),
+    .GPIOOUT(),
+    .HREADY(),
+    .HMASTLOCK(),
+    .HTRANS(),
+    .HPROT(),
+    .HBURST(),
+    .HSIZE(),
+    .HWRITE(),
+    .HWSTRB(),
+    .HWDATA(),
+    .HADDR(),
+    .HRESETn(),
+    .HCLK(),
+    .HSELEXT()
   );
   task automatic delay_bits(input int n);
     repeat (n) @(negedge clk);
@@ -38,7 +62,7 @@ module tb_monitor;
         end
         delay_bits(cycles_per_bit);
         if (tx !== 1'b1) $fatal(1,"UART framing error");
-        $write("%c",c);
+//        $write("%c",c);
         if (c == 10) begin
           if (line == "CV-Wally RV32E Monitor") saw_banner = 1;
           if (line == "80000000  A5 A5 A5 A5") saw_dump = 1;

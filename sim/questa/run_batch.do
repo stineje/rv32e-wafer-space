@@ -1,4 +1,10 @@
-onerror {quit -code 1}
+onerror {quit -f -code 1}
+onbreak {resume}
+
 run -all
-if {[examine -radix decimal sim:/tb_monitor/passed] != 1} {quit -code 1}
-quit -code 0
+
+if {[examine -radix unsigned sim:/tb_monitor/passed] == 1} {
+    quit -f -code 0
+} else {
+    quit -f -code 1
+}
