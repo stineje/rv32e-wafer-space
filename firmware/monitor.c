@@ -1,3 +1,17 @@
+/*
+ * CV-Wally RV32E Serial Monitor
+ *
+ * Developed by James Stine, Maryam Shahangian, and Landon Burleson
+ * University of Nebraska-Lincoln
+ *
+ * Inspired by the Motorola 68HC11 BUFFALO monitor.
+ *
+ * Boots from ROM and provides a polling UART console for memory inspection
+ * and a scratchpad test. The 256-byte on-chip DFF scratchpad holds the
+ * monitor stack and a reserved test word. Builds with EXTERNAL_SRAM=1
+ * add S-record uploads and execution from off-chip SRAM.
+ */
+
 #define UART(reg) (*(volatile unsigned char *)(0x10000000u + (reg)))
 
 static void uart_init(unsigned divisor)
