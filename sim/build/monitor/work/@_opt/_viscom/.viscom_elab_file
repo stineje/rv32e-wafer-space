@@ -1,1 +1,0 @@
-/opt/ModelSim/questasim/linux/VisualizerRls/bin/viscom -nolock -quiet -jmem_size 786432 work.tb_monitor -quiet -auto_acc_if_foreign -work work +acc -allow_unnamed -o _opt -id 1-000ae431a4f1-6b10d505-d72af-137c1a +__betafsm

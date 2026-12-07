@@ -95,7 +95,7 @@ The starter includes the Wally smoke-test target. The dedicated monitor simulati
 ## 7. Monitor ROM simulation (Questa)
 
 The dedicated `tb_monitor` testbench boots the checked-in monitor ROM at
-`0x1000` and exercises the UART and RAM through the RV32E SoC. The preparation
+`0x1000` and exercises the UART and 256-byte DFF scratchpad through the RV32E SoC. The preparation
 script generates local configuration and uncore overrides in `sim/build/monitor/`
 without modifying the external Wally checkout.
 
@@ -118,21 +118,22 @@ The file `sim/tests/monitor_commands.txt` contains:
 
 ```text
 HELP
-BF 80000000 80000003 A5
-MD 80000000 80000003
+TEST
+MD 1000
 ```
 
 The testbench waits for the monitor prompt before sending each command using
-8N1 UART signaling. It checks the startup banner and the expected RAM dump.
+8N1 UART signaling. It checks the startup banner, a successful scratchpad test, and a 16-byte ROM dump.
 The expected output includes:
 
 ```text
 CV-Wally RV32E Monitor
 > HELP
 ...
-> BF 80000000 80000003 A5
-> MD 80000000 80000003
-80000000  A5 A5 A5 A5
+> TEST
+Scratchpad test passed
+> MD 1000
+00001000  ...
 > 
 MONITOR PASS
 ```
@@ -153,7 +154,7 @@ echo $?
 | `UART_INPUT` | `tests/monitor_commands.txt` | Command file relative to `sim/` |
 | `CYCLES_PER_BIT` | `864` | UART bit duration in clock cycles |
 | `MAX_CYCLES` | `10000000` | Simulation timeout in clock cycles |
-| `CHECK` | `+check_dump` | Enable expected A5 memory-dump check |
+| `CHECK` | `+check_scratchpad` | Require the scratchpad test result and ROM dump |
 
 The testbench clock period is 10 ns (100 MHz). At 864 clocks per UART bit,
 the simulated baud rate is approximately 115,741 bits/s.
@@ -164,8 +165,7 @@ For a custom command file that returns to the monitor prompt:
 make -C sim monitor-batch UART_INPUT=tests/my_commands.txt CHECK=
 ```
 
-`LOAD`, `MM`, and `GO` may require specialized interaction scripts. Live
-keyboard input is not implemented.
+Live keyboard input is not implemented.
 
 ### Testbench compatibility and warning cleanup
 
@@ -177,7 +177,7 @@ connections. Check port directions when using a different Wally revision.
 
 To avoid duplicate UART console output in the tested configuration, disable
 `$write("%c",c);` in the testbench receiver while preserving its UART decoding,
-banner detection, prompt counting, and memory-dump checks.
+banner detection, prompt counting, and scratchpad and ROM-dump checks.
 
 The batch target currently uses `-voptargs=+acc` and `-onfinish stop` so the
 Tcl script can inspect `sim:/tb_monitor/passed` after the testbench finishes.

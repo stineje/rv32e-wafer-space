@@ -9,33 +9,14 @@ numbers are hexadecimal. Configure the terminal to send CR or CRLF.
 
 | Command | Action |
 | --- | --- |
-| `MD addr [last]` | Dump bytes from ROM or application RAM. With no end address, display 16 bytes. |
-| `MM addr` | Modify RAM one byte at a time. Enter advances, `.` exits. |
-| `BF first last byte` | Fill an inclusive range of application RAM. |
-| `LOAD [T]` | Receive S3 data and an S7 entry record over the terminal. Ctrl-C aborts. |
-| `GO [addr]` | Jump to an aligned application entry. Reset returns to the monitor. |
-| `CALL [addr]` | Call an RV32E/ILP32E routine that preserves the calling convention and returns with `ret`. |
+| `MD addr [last]` | Dump ROM bytes. With no end address, display 16 bytes. |
+| `TEST` | Write and read two complementary patterns at `0x80000000`. |
 
-Application bytes must fit in `0x80000000`–`0x80000BFF`. The upper 1 KiB
-of the first 4 KiB of RAM holds the monitor stack. Called code shares that
-stack, so routines that need substantial stack space should set up their own.
-`GO` and `CALL` default to the last successfully loaded entry, or
-`0x80000000` before a successful load.
-
-## Load an application
-
-Link an RV32E ELF into application RAM, then create an S-record file:
-
-```sh
-riscv64-unknown-elf-objcopy -O srec --srec-forceS3 app.elf app.srec
-```
-
-Enter `LOAD T`, wait for the send prompt, then send `app.srec` as plain
-text. Use a small inter-line delay if the serial sender overruns the polling
-receiver. The loader checks each record's checksum and bounds before writing
-its bytes. Earlier valid records remain in RAM if a later record fails. Wait
-for the entry address before entering `GO`. Use `CALL` for routines designed to
-return to the monitor.
+This build uses a 256-byte flip-flop scratchpad at
+`0x80000000`–`0x800000FF`. The lowest word is reserved for `TEST`; the
+upper 252 bytes are for the stack, initialized at `0x80000100`.
+The scratchpad contents are unspecified at reset. UART program loading
+and execution are omitted in this small-memory build.
 
 ## Directory layout
 
@@ -93,11 +74,8 @@ Use the following settings.
 | `UART_SUPPORTED` | `1` |
 | `UART_BASE` | `64'h10000000` |
 
-Keep the AHB bus enabled and make sure there are at least 4 KiB of
-physically backed writable RAM at `0x80000000`. Startup sets the stack
-pointer to `0x80001000` and uses RAM below that address. If your Wally
-revision sizes its backing array separately from the address decoder,
-check both.
+Keep the AHB bus enabled and provide a 256-byte external decode window
+for the scratchpad at `0x80000000`.
 
 ### 3. Connect the AHB ROM
 
@@ -126,7 +104,23 @@ ROM path for other builds. If a testbench loads ROM through a hierarchical
 reference to the original `rom_ahb` memory, keep that path available for
 the tests that use it.
 
-### 4. Check boot and the console
+### 4. Connect the AHB scratchpad
+
+Add `rtl/wally_monitor_scratchpad.sv` to the synthesis and simulation source
+lists. In the RV32E configuration, route the 32-bit AHB RAM slot to this
+module in place of the stock RAM, using the decoder select for the 256-byte
+window. Map the Wally RAM base to `0x80000000` and its inclusive range mask
+to `0xFF` if this checkout uses base/range parameters. Disable any other
+memory mapping that overlaps this window.
+
+Connect `HCLK`, `HRESETn`, bus `HREADY`, `HTRANS`, `HWRITE`, `HSIZE`,
+`HADDR[7:0]`, and `HWDATA[31:0]`. Connect `HSEL` to the decoded RAM select.
+Route `HRDATA`, `HREADYOUT`, and `HRESP` into the RAM slot of the uncore
+response mux. The module uses AHB address-phase control and data-phase
+write data; it assumes aligned byte, halfword, or word transfers with the
+write data in the addressed byte lanes.
+
+### 5. Check boot and the console
 
 For a Wally UART that uses a prescale of `2^UART_PRESCALE` and 16×
 oversampling, start with the nearest integer to
@@ -138,8 +132,8 @@ the board's serial bridge and use 8N1, local echo off, and CR or CRLF.
    the UART sends the startup banner and `>`. A testbench that holds RX
    high can check startup output. To enter commands, drive RX with the
    matching serial timing.
-2. After reset, type `HELP`. Then enter `BF 80000000 80000003 A5` followed
-   by `MD 80000000 80000003`. The dump should show four `A5` bytes.
+2. After reset, type `HELP`, `TEST`, and `MD 1000`. Expect the command
+   list, a passing scratchpad test, and 16 ROM bytes, respectively.
 
 ## Arty A7-100T
 
@@ -161,8 +155,7 @@ Wally's stock Arty target uses the
 [RV64GC-derived FPGA configuration](https://github.com/openhwfoundation/cvw/blob/main/config/derivlist.txt).
 For the RV32E monitor, use an Arty top level that instantiates the
 RV32E-configured Wally SoC and reuses the board clock, reset, and USB-UART
-constraints. For first bring-up, use internal RAM for the monitor stack
-and application region. This design needs no DDR or SD interface.
+constraints. For first bring-up, use the internal scratchpad. This design needs no DDR or SD interface.
 The `arty-a7` target here generates the ROM and firmware artifacts.
 Bitstream generation requires the RV32E board integration in Vivado.
 
@@ -174,9 +167,24 @@ silicon UART clock and prescale. Add `build/wally_monitor_rom.sv` to the
 synthesis source list. The ROM contents are HDL constants, so the
 synthesis flow can implement them as logic. If your flow uses a ROM macro,
 preserve the AHB data-phase timing and use the little-endian words from
-`build/monitor.bin`. Back the stack and application region with SRAM
-and connect UART TX and RX through the chip's pad ring. A ROM image with
+`build/monitor.bin`. Include the scratchpad RTL and connect UART TX and RX through the pad ring. A ROM image with
 fixed contents should be verified against the firmware before tapeout.
 
-The firmware build and generated ROM are checked. Full Wally simulation
-and FPGA bring-up depend on the target checkout and board.
+The firmware and generated ROM were built with GCC 15.2. The target
+checkout, RTL simulation, and silicon area remain to be verified.
+
+## Scratchpad simulation
+
+Run `make sim` with Icarus Verilog installed. This standalone testbench
+checks the DFF scratchpad's first and last words, pipelined transfers,
+byte and halfword write enables, and a stalled write. It runs without a
+RISC-V toolchain. Use the wafer-space SoC testbench for CPU boot and the
+UART console checks above.
+
+## Existing Wally simulations
+
+See [the simulation guide](sim/README.md). The reference ELF smoke test
+still uses Wally's stock RV32E configuration. The Questa monitor targets
+substitute the boot ROM and DFF scratchpad in an isolated uncore override.
+With a compatible Wally checkout and Questa installed, source Wally's
+setup and run `make -C sim monitor-batch` or `make -C sim monitor-gui`.

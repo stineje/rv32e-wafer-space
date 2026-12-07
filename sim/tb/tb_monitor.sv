@@ -9,7 +9,7 @@ module tb_monitor;
   int cycles_per_bit = 864, max_cycles = 10000000;
   int prompts = 0;
   string line = "", command_file = "tests/monitor_commands.txt";
-  bit saw_dump = 0, saw_banner = 0, check_dump;
+  bit saw_dump = 0, saw_test = 0, saw_banner = 0, check_scratchpad;
   always #5 clk = ~clk;
   wallypipelinedsoc #(P) dut (
     .clk, .reset_ext, .reset, .HRDATAEXT('0), .HREADYEXT(1'b1),
@@ -65,7 +65,9 @@ module tb_monitor;
 //        $write("%c",c);
         if (c == 10) begin
           if (line == "CV-Wally RV32E Monitor") saw_banner = 1;
-          if (line == "80000000  A5 A5 A5 A5") saw_dump = 1;
+          if (line == "Scratchpad test passed") saw_test = 1;
+          if (line == "Scratchpad test failed") $fatal(1, "Scratchpad test failed");
+          if (line.len() == 57 && line.substr(0, 9) == "00001000  ") saw_dump = 1;
           line = "";
         end else if (c != 13) begin
           line = {line,c};
@@ -80,7 +82,7 @@ module tb_monitor;
     void'($value$plusargs("cycles_per_bit=%d",cycles_per_bit));
     void'($value$plusargs("max_cycles=%d",max_cycles));
     void'($value$plusargs("uart_input=%s",command_file));
-    check_dump = $test$plusargs("check_dump");
+    check_scratchpad = $test$plusargs("check_scratchpad");
     if (cycles_per_bit < 2 || max_cycles < 1) $fatal(1,"Invalid timing");
     repeat (10) @(negedge clk); reset_ext = 0;
     fork
@@ -100,7 +102,8 @@ module tb_monitor;
       wait(prompts >= target);
     end
     $fclose(fd);
-    if (check_dump && !saw_dump) $fatal(1,"Expected A5 RAM dump not found");
+    if (check_scratchpad && !saw_test) $fatal(1,"Missing scratchpad test result");
+    if (check_scratchpad && !saw_dump) $fatal(1,"Missing 16-byte boot ROM dump");
     passed = 1;
     $display("\nMONITOR PASS");
     if ($test$plusargs("batch")) $finish;

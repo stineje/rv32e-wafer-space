@@ -14,11 +14,12 @@ $(ELF): tests/smoke.S link/wally-rv32e.ld
 run-wally: $(ELF)
 	"$(WSIM)" rv32e "$(abspath $(ELF))" --sim "$(SIMULATOR)"
 
+export WALLY
 VSIM ?= vsim
 UART_INPUT ?= tests/monitor_commands.txt
 CYCLES_PER_BIT ?= 864
 MAX_CYCLES ?= 10000000
-CHECK ?= +check_dump
+CHECK ?= +check_scratchpad
 .PHONY: monitor-build monitor-batch monitor-gui
 monitor-build:
 	@test -n "$(WALLY)" || { echo 'Source Wally setup.sh first'; exit 1; }

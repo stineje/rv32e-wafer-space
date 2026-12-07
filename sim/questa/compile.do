@@ -3,6 +3,7 @@ set w $::env(WALLY)
 set out build/monitor
 if {[file exists $out/work]} {file delete -force $out/work}
 vlib $out/work
+if {![file exists modelsim.ini]} {vmap -c}
 vmap work $out/work
 proc collect {dir} {
     set result [glob -nocomplain -directory $dir *.sv]
@@ -13,7 +14,7 @@ set files [collect $w/src]
 set pkg [lsearch -all -inline -glob $files */cvw.sv]
 if {[llength $pkg] != 1} {error "Cannot uniquely locate cvw.sv"}
 set rtl {}
-foreach f $files {if {[file tail $f] ni {cvw.sv uncore.sv wally_monitor_rom.sv}} {lappend rtl $f}}
+foreach f $files {if {[file tail $f] ni {cvw.sv uncore.sv wally_monitor_rom.sv wally_monitor_scratchpad.sv}} {lappend rtl $f}}
 set inc [list +incdir+$out +incdir+$w/config/rv32e +incdir+$w/config/shared +incdir+$w/config +incdir+$w/testbench]
-vlog -sv {*}$inc {*}$pkg {*}$rtl $out/uncore.sv ../rtl/wally_monitor_rom.sv tb/tb_monitor.sv
+vlog -sv {*}$inc {*}$pkg {*}$rtl $out/uncore.sv ../rtl/wally_monitor_rom.sv ../rtl/wally_monitor_scratchpad.sv tb/tb_monitor.sv
 quit -code 0

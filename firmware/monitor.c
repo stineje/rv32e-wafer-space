@@ -28,8 +28,7 @@ static void print(const char *s)
 
 #define ROM_BEGIN 0x00001000u
 #define ROM_END   0x00002000u
-#define RAM_BEGIN 0x80000000u
-#define RAM_END   0x80000c00u  // Leave the upper 1 KiB for the monitor stack.
+#define SCRATCH_TEST_WORD (*(volatile unsigned *)0x80000000u)
 #define BYTE(addr) (*(volatile unsigned char *)(addr))
 
 static void newline(void)
@@ -140,114 +139,15 @@ static void dump(unsigned first, unsigned last)
     }
 }
 
-static void modify(unsigned address)
+// The linker reserves this word below the stack.
+static void test_scratchpad(void)
 {
-    char line[24];
-    while (address < RAM_END) {
-        show_hex(address, 8);
-        putc_uart(' ');
-        show_hex(BYTE(address), 2);
-        print(" ? ");
-        if (!read_line(line, sizeof line)) return;
-        char *rest = line;
-        char *value = token(&rest);
-        if (same(value, ".")) return;
-        unsigned byte;
-        if (!*value) {
-            ++address;
-        } else if (hex(value, &byte) && byte <= 255 && !*token(&rest)) {
-            BYTE(address) = byte;
-            ++address;
-        } else {
-            print("Expected a byte or .\r\n");
-        }
-    }
-}
-
-// Pasted S3 lines are normally sent without echo. This prevents transmit
-// activity from delaying receive while a host streams a record.
-static int read_record(char *line, unsigned capacity)
-{
-    unsigned used = 0;
-    for (;;) {
-        unsigned char c = getc_uart();
-        if (c == 3) return 0;
-        if (c == '\r' || c == '\n') {
-            if (!used) continue;
-            if (used >= capacity) return 0;
-            line[used] = 0;
-            return 1;
-        }
-        if (used < capacity) line[used++] = c;
-    }
-}
-
-// Returns 1 for an accepted record, 2 for S7, and 0 for an invalid record.
-static int record(const char *line, unsigned *entry)
-{
-    if (line[0] != 'S' && line[0] != 's') return 0;
-    char type = line[1];
-    unsigned address_bytes;
-    switch (type) {
-    case '0': case '5': address_bytes = 2; break;
-    case '6': address_bytes = 3; break;
-    case '3': case '7': address_bytes = 4; break;
-    default: return 0;
-    }
-
-    unsigned char bytes[256];
-    unsigned used = 0;
-    unsigned sum = 0;
-    const char *p = line + 2;
-    while (*p && used < sizeof bytes) {
-        int hi = digit(*p++);
-        int lo = digit(*p++);
-        if (hi < 0 || lo < 0) return 0;
-        unsigned byte = (unsigned)((hi << 4) | lo);
-        bytes[used++] = byte;
-        sum += byte;
-    }
-    if (*p || used < address_bytes + 2 || used != bytes[0] + 1u ||
-        (sum & 255) != 255) return 0;
-
-    unsigned address = 0;
-    for (unsigned i = 1; i <= address_bytes; ++i)
-        address = (address << 8) | bytes[i];
-    unsigned length = used - address_bytes - 2;
-    if (type == '3') {
-        if (address < RAM_BEGIN || address >= RAM_END || length > RAM_END - address)
-            return 0;
-        for (unsigned i = 0; i < length; ++i)
-            BYTE(address + i) = bytes[5 + i];
-    }
-    if (type == '7') {
-        if (length || (address & 3) || address < RAM_BEGIN || address >= RAM_END)
-            return 0;
-        *entry = address;
-        return 2;
-    }
-    return 1;
-}
-
-static void load(unsigned *entry)
-{
-    char line[515];
-    print("Send S3/S7 records. Ctrl-C aborts.\r\n");
-    int failed = 0;
-    unsigned address = 0;
-    while (read_record(line, sizeof line)) {
-        int result = record(line, &address);
-        if (result == 2) {
-            if (failed) break;
-            *entry = address;
-            print("Entry ");
-            show_hex(address, 8);
-            newline();
-            return;
-        }
-        if (!result) failed = 1;
-    }
-    print("Load incomplete\r\n");
+    SCRATCH_TEST_WORD = 0xA55A3CC3u;
+    unsigned first = SCRATCH_TEST_WORD;
+    SCRATCH_TEST_WORD = 0x5AA5C33Cu;
+    unsigned second = SCRATCH_TEST_WORD;
+    print(first == 0xA55A3CC3u && second == 0x5AA5C33Cu
+          ? "Scratchpad test passed\r\n" : "Scratchpad test failed\r\n");
 }
 
 void monitor(unsigned baud_divisor)
@@ -259,10 +159,9 @@ void monitor(unsigned baud_divisor)
           "Built by James Stine, Maryam Shahangian, and Landon Burleson\r\n"
           "University of Nebraska-Lincoln\r\n"
           "Type HELP for commands.\r\n\r\n");
-    unsigned entry = RAM_BEGIN;
 
     for (;;) {
-        char line[64];
+        char line[40];
         print("> ");
         if (!read_line(line, sizeof line)) continue;
         char *rest = line;
@@ -271,45 +170,21 @@ void monitor(unsigned baud_divisor)
         char *b = token(&rest);
         char *c = token(&rest);
         if (!*cmd) continue;
-        if (*token(&rest)) {
+        if (*c) {
             print("? HELP\r\n");
             continue;
         }
 
-        unsigned first, last, value;
+        unsigned first, last;
         if ((same(cmd, "HELP") || same(cmd, "?")) && !*a) {
-            print("MD addr [last]  Dump bytes\r\n"
-                  "MM addr         Modify bytes (. exits)\r\n"
-                  "BF first last byte\r\n"
-                  "LOAD [T]        Load S3/S7 records\r\n"
-                  "GO [addr]       Jump to program\r\n"
-                  "CALL [addr]     Call program (ret returns)\r\n");
-        } else if (same(cmd, "MD") && !*c && hex(a, &first) &&
+            print("MD addr [last]  Dump ROM bytes\r\n"
+                  "TEST            Check scratchpad test word\r\n");
+        } else if (same(cmd, "MD") && hex(a, &first) &&
                    (*b ? hex(b, &last) : (last = first + 15, 1)) &&
-                   (in_range(first, last, ROM_BEGIN, ROM_END) ||
-                    in_range(first, last, RAM_BEGIN, RAM_END))) {
+                   in_range(first, last, ROM_BEGIN, ROM_END)) {
             dump(first, last);
-        } else if (same(cmd, "MM") && !*b && hex(a, &first) &&
-                   in_range(first, first, RAM_BEGIN, RAM_END)) {
-            modify(first);
-        } else if (same(cmd, "BF") && hex(a, &first) && hex(b, &last) &&
-                   hex(c, &value) && value <= 255 &&
-                   in_range(first, last, RAM_BEGIN, RAM_END)) {
-            while (first <= last) {
-                BYTE(first) = value;
-                ++first;
-            }
-        } else if (same(cmd, "LOAD") && (!*a || same(a, "T")) && !*b) {
-            load(&entry);
-        } else if ((same(cmd, "GO") || same(cmd, "G") || same(cmd, "CALL")) &&
-                   !*b && (*a ? hex(a, &first) : (first = entry, 1)) &&
-                   !(first & 3) && in_range(first, first, RAM_BEGIN, RAM_END)) {
-            if (same(cmd, "CALL")) {
-                ((void (*)(void))first)();
-            } else {
-                __asm__ volatile ("jr %0" :: "r"(first) : "memory");
-                __builtin_unreachable();
-            }
+        } else if (same(cmd, "TEST") && !*a) {
+            test_scratchpad();
         } else {
             print("? Command, argument, or address. HELP\r\n");
         }

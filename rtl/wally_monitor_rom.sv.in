@@ -1,6 +1,6 @@
 // CV-Wally RV32E monitor boot ROM, mapped at 0x00001000 by Wally's decoder.
 // Firmware: GCC 15.2, -Os, -march=rv32e -mabi=ilp32e.
-// Startup sets SP to 0x80001000 and passes the build-time UART divisor.
+// Startup sets SP to 0x80000100 and passes the build-time UART divisor.
 module wally_monitor_rom (
     input  logic        HCLK,
     input  logic        HRESETn,
