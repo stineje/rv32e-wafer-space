@@ -1,0 +1,261 @@
+# do questa/compile.do
+# /home/jstine/cvw
+# build/monitor
+# QuestaSim vmap 2024.3_5 Lib Mapping Utility 2026.06 Jun 11 2026
+# vmap -c 
+# Copying /opt/ModelSim/questasim/linux/../modelsim.ini to modelsim.ini
+# QuestaSim vmap 2024.3_5 Lib Mapping Utility 2026.06 Jun 11 2026
+# vmap work build/monitor/work 
+# Modifying modelsim.ini
+# /home/jstine/cvw/src/cvw.sv /home/jstine/cvw/src/generic/lzc.sv /home/jstine/cvw/src/generic/decoder.sv /home/jstine/cvw/src/generic/priorityonehot.sv /home/jstine/cvw/src/generic/csa.sv /home/jstine/cvw/src/generic/counter.sv /home/jstine/cvw/src/generic/binencoder.sv /home/jstine/cvw/src/generic/neg.sv /home/jstine/cvw/src/generic/aplusbeq0.sv /home/jstine/cvw/src/generic/or_rows.sv /home/jstine/cvw/src/generic/adder.sv /home/jstine/cvw/src/generic/onehotdecoder.sv /home/jstine/cvw/src/generic/clockgate.sv /home/jstine/cvw/src/generic/mux.sv /home/jstine/cvw/src/generic/prioritythermometer.sv /home/jstine/cvw/src/generic/flop/flopenl.sv /home/jstine/cvw/src/generic/flop/flopen.sv /home/jstine/cvw/src/generic/flop/flopenrc.sv /home/jstine/cvw/src/generic/flop/synchronizer.sv /home/jstine/cvw/src/generic/flop/flopr.sv /home/jstine/cvw/src/generic/flop/flopenr.sv /home/jstine/cvw/src/generic/flop/flop.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x44.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_2048x64.sv /home/jstine/cvw/src/generic/mem/rom1p1r_128x64.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_64x32.sv /home/jstine/cvw/src/generic/mem/rom1p1r.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x22.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_1024x36.sv /home/jstine/cvw/src/generic/mem/ram1p1rwe.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x128.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_128x64.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_1024x68.sv /home/jstine/cvw/src/generic/mem/rom1p1r_128x32.sv /home/jstine/cvw/src/lsu/amoalu.sv /home/jstine/cvw/src/lsu/lsu.sv /home/jstine/cvw/src/lsu/subwordwrite.sv /home/jstine/cvw/src/lsu/atomic.sv /home/jstine/cvw/src/lsu/dtim.sv /home/jstine/cvw/src/lsu/lrsc.sv /home/jstine/cvw/src/lsu/endianswap.sv /home/jstine/cvw/src/lsu/swbytemask.sv /home/jstine/cvw/src/lsu/align.sv /home/jstine/cvw/src/lsu/subwordread.sv /home/jstine/cvw/src/lsu/amoread.sv /home/jstine/cvw/src/ieu/alu.sv /home/jstine/cvw/src/ieu/comparator.sv /home/jstine/cvw/src/ieu/extend.sv /home/jstine/cvw/src/ieu/ieu.sv /home/jstine/cvw/src/ieu/regfile.sv /home/jstine/cvw/src/ieu/datapath.sv /home/jstine/cvw/src/ieu/shifter.sv /home/jstine/cvw/src/ieu/controller.sv /home/jstine/cvw/src/ieu/sha/sha512_32.sv /home/jstine/cvw/src/ieu/sha/sha256.sv /home/jstine/cvw/src/ieu/sha/sha512_64.sv /home/jstine/cvw/src/ieu/kmu/zbkb.sv /home/jstine/cvw/src/ieu/kmu/packer.sv /home/jstine/cvw/src/ieu/kmu/zknh32.sv /home/jstine/cvw/src/ieu/kmu/zipper.sv /home/jstine/cvw/src/ieu/kmu/zknde32.sv /home/jstine/cvw/src/ieu/kmu/zknde64.sv /home/jstine/cvw/src/ieu/kmu/zbkx.sv /home/jstine/cvw/src/ieu/kmu/zknh64.sv /home/jstine/cvw/src/ieu/aes/aes32e.sv /home/jstine/cvw/src/ieu/aes/aesinvsbox64.sv /home/jstine/cvw/src/ieu/aes/aesinvmixcolumns32.sv /home/jstine/cvw/src/ieu/aes/aesmixcolumns32.sv /home/jstine/cvw/src/ieu/aes/aes32d.sv /home/jstine/cvw/src/ieu/aes/aessbox8.sv /home/jstine/cvw/src/ieu/aes/aes64ks1i.sv /home/jstine/cvw/src/ieu/aes/aesinvmixcolumns8.sv /home/jstine/cvw/src/ieu/aes/aessbox32.sv /home/jstine/cvw/src/ieu/aes/aes64ks2.sv /home/jstine/cvw/src/ieu/aes/aesinvsbox8.sv /home/jstine/cvw/src/ieu/aes/galoismultforward8.sv /home/jstine/cvw/src/ieu/aes/aes64d.sv /home/jstine/cvw/src/ieu/aes/aesshiftrows64.sv /home/jstine/cvw/src/ieu/aes/galoismultinverse8.sv /home/jstine/cvw/src/ieu/aes/rconlut32.sv /home/jstine/cvw/src/ieu/aes/aes64e.sv /home/jstine/cvw/src/ieu/aes/aesinvshiftrows64.sv /home/jstine/cvw/src/ieu/bmu/clmul.sv /home/jstine/cvw/src/ieu/bmu/popcnt.sv /home/jstine/cvw/src/ieu/bmu/bitmanipalu.sv /home/jstine/cvw/src/ieu/bmu/ext.sv /home/jstine/cvw/src/ieu/bmu/bmuctrl.sv /home/jstine/cvw/src/ieu/bmu/byteop.sv /home/jstine/cvw/src/ieu/bmu/zbb.sv /home/jstine/cvw/src/ieu/bmu/zbc.sv /home/jstine/cvw/src/ieu/bmu/cnt.sv /home/jstine/cvw/src/ieu/bmu/bitreverse.sv /home/jstine/cvw/src/rvvi/triggergen.sv /home/jstine/cvw/src/rvvi/priorityaomux.sv /home/jstine/cvw/src/rvvi/packetizer.sv /home/jstine/cvw/src/rvvi/rvvisynth.sv /home/jstine/cvw/src/rvvi/regchangedetect.sv /home/jstine/cvw/src/rvvi/csrindextoaddr.sv /home/jstine/cvw/src/privileged/csrm.sv /home/jstine/cvw/src/privileged/csrc.sv /home/jstine/cvw/src/privileged/trap.sv /home/jstine/cvw/src/privileged/csrs.sv /home/jstine/cvw/src/privileged/privmode.sv /home/jstine/cvw/src/privileged/privileged.sv /home/jstine/cvw/src/privileged/csri.sv /home/jstine/cvw/src/privileged/csrsr.sv /home/jstine/cvw/src/privileged/csru.sv /home/jstine/cvw/src/privileged/privdec.sv /home/jstine/cvw/src/privileged/privpiperegs.sv /home/jstine/cvw/src/privileged/csr.sv /home/jstine/cvw/src/mdu/mdu.sv /home/jstine/cvw/src/mdu/divstep.sv /home/jstine/cvw/src/mdu/mul.sv /home/jstine/cvw/src/mdu/div.sv /home/jstine/cvw/src/mmu/pmpchecker.sv /home/jstine/cvw/src/mmu/pmachecker.sv /home/jstine/cvw/src/mmu/adrdecs.sv /home/jstine/cvw/src/mmu/hptw.sv /home/jstine/cvw/src/mmu/adrdec.sv /home/jstine/cvw/src/mmu/pmpadrdec.sv /home/jstine/cvw/src/mmu/mmu.sv /home/jstine/cvw/src/mmu/tlb/tlb.sv /home/jstine/cvw/src/mmu/tlb/tlbramline.sv /home/jstine/cvw/src/mmu/tlb/tlbcontrol.sv /home/jstine/cvw/src/mmu/tlb/tlbmixer.sv /home/jstine/cvw/src/mmu/tlb/tlbram.sv /home/jstine/cvw/src/mmu/tlb/tlbcam.sv /home/jstine/cvw/src/mmu/tlb/tlbcamline.sv /home/jstine/cvw/src/mmu/tlb/vm64check.sv /home/jstine/cvw/src/mmu/tlb/tlblru.sv /home/jstine/cvw/src/uncore/rom_ahb.sv /home/jstine/cvw/src/uncore/uart_apb.sv /home/jstine/cvw/src/uncore/pwm_apb.sv /home/jstine/cvw/src/uncore/ahbapbbridge.sv /home/jstine/cvw/src/uncore/uncore.sv /home/jstine/cvw/src/uncore/gpio_apb.sv /home/jstine/cvw/src/uncore/spi_fifo.sv /home/jstine/cvw/src/uncore/uartPC16550D.sv /home/jstine/cvw/src/uncore/spi_apb.sv /home/jstine/cvw/src/uncore/spi_controller.sv /home/jstine/cvw/src/uncore/ram_ahb.sv /home/jstine/cvw/src/uncore/clint_apb.sv /home/jstine/cvw/src/uncore/plic_apb.sv /home/jstine/cvw/src/cache/cacheway.sv /home/jstine/cvw/src/cache/subcachelineread.sv /home/jstine/cvw/src/cache/cachefsm.sv /home/jstine/cvw/src/cache/cacheLRU.sv /home/jstine/cvw/src/cache/cache.sv /home/jstine/cvw/src/hazard/hazard.sv /home/jstine/cvw/src/fpu/fhazard.sv /home/jstine/cvw/src/fpu/unpackinput.sv /home/jstine/cvw/src/fpu/fmtparams.sv /home/jstine/cvw/src/fpu/fregfile.sv /home/jstine/cvw/src/fpu/packoutput.sv /home/jstine/cvw/src/fpu/fsgninj.sv /home/jstine/cvw/src/fpu/fclassify.sv /home/jstine/cvw/src/fpu/fround.sv /home/jstine/cvw/src/fpu/fcmp.sv /home/jstine/cvw/src/fpu/fli.sv /home/jstine/cvw/src/fpu/fcvt.sv /home/jstine/cvw/src/fpu/fpu.sv /home/jstine/cvw/src/fpu/fctrl.sv /home/jstine/cvw/src/fpu/unpack.sv /home/jstine/cvw/src/fpu/postproc/divshiftcalc.sv /home/jstine/cvw/src/fpu/postproc/fmashiftcalc.sv /home/jstine/cvw/src/fpu/postproc/cvtshiftcalc.sv /home/jstine/cvw/src/fpu/postproc/round.sv /home/jstine/cvw/src/fpu/postproc/shiftcorrection.sv /home/jstine/cvw/src/fpu/postproc/specialcase.sv /home/jstine/cvw/src/fpu/postproc/normshift.sv /home/jstine/cvw/src/fpu/postproc/negateintres.sv /home/jstine/cvw/src/fpu/postproc/resultsign.sv /home/jstine/cvw/src/fpu/postproc/flags.sv /home/jstine/cvw/src/fpu/postproc/roundsign.sv /home/jstine/cvw/src/fpu/postproc/postprocess.sv /home/jstine/cvw/src/fpu/fma/fmaadd.sv /home/jstine/cvw/src/fpu/fma/fmaexpadd.sv /home/jstine/cvw/src/fpu/fma/fmaalign.sv /home/jstine/cvw/src/fpu/fma/fmamult.sv /home/jstine/cvw/src/fpu/fma/fma.sv /home/jstine/cvw/src/fpu/fma/fmalza.sv /home/jstine/cvw/src/fpu/fma/fmasign.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfgen4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrt.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfgen2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtiter.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtstage4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuotfc4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtpostproc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfsm.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuotfc2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtstage2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtpreproc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtexpcalc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtcycles.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc4cmp.sv /home/jstine/cvw/src/wally/wallypipelinedcore.sv /home/jstine/cvw/src/wally/wallypipelinedsoc.sv /home/jstine/cvw/src/ifu/irom.sv /home/jstine/cvw/src/ifu/spill.sv /home/jstine/cvw/src/ifu/decompress.sv /home/jstine/cvw/src/ifu/ifu.sv /home/jstine/cvw/src/ifu/bpred/satCounter2.sv /home/jstine/cvw/src/ifu/bpred/icpred.sv /home/jstine/cvw/src/ifu/bpred/gshare.sv /home/jstine/cvw/src/ifu/bpred/staticbp.sv /home/jstine/cvw/src/ifu/bpred/localbpbasic.sv /home/jstine/cvw/src/ifu/bpred/RASPredictor.sv /home/jstine/cvw/src/ifu/bpred/gsharebasic.sv /home/jstine/cvw/src/ifu/bpred/bpred.sv /home/jstine/cvw/src/ifu/bpred/btb.sv /home/jstine/cvw/src/ifu/bpred/twoBitPredictor.sv /home/jstine/cvw/src/ebu/busfsm.sv /home/jstine/cvw/src/ebu/ahbinterface.sv /home/jstine/cvw/src/ebu/ebufsmarb.sv /home/jstine/cvw/src/ebu/controllerinput.sv /home/jstine/cvw/src/ebu/buscachefsm.sv /home/jstine/cvw/src/ebu/ahbcacheinterface.sv /home/jstine/cvw/src/ebu/ebu.sv
+# /home/jstine/cvw/src/cvw.sv
+# +incdir+build/monitor +incdir+/home/jstine/cvw/config/rv32e +incdir+/home/jstine/cvw/config/shared +incdir+/home/jstine/cvw/config +incdir+/home/jstine/cvw/testbench
+# QuestaSim vlog 2024.3_5 Compiler 2026.06 Jun 11 2026
+# Start time: 09:50:38 on Dec 07,2026
+# vlog -sv "+incdir+build/monitor" "+incdir+/home/jstine/cvw/config/rv32e" "+incdir+/home/jstine/cvw/config/shared" "+incdir+/home/jstine/cvw/config" "+incdir+/home/jstine/cvw/testbench" /home/jstine/cvw/src/cvw.sv /home/jstine/cvw/src/generic/lzc.sv /home/jstine/cvw/src/generic/decoder.sv /home/jstine/cvw/src/generic/priorityonehot.sv /home/jstine/cvw/src/generic/csa.sv /home/jstine/cvw/src/generic/counter.sv /home/jstine/cvw/src/generic/binencoder.sv /home/jstine/cvw/src/generic/neg.sv /home/jstine/cvw/src/generic/aplusbeq0.sv /home/jstine/cvw/src/generic/or_rows.sv /home/jstine/cvw/src/generic/adder.sv /home/jstine/cvw/src/generic/onehotdecoder.sv /home/jstine/cvw/src/generic/clockgate.sv /home/jstine/cvw/src/generic/mux.sv /home/jstine/cvw/src/generic/prioritythermometer.sv /home/jstine/cvw/src/generic/flop/flopenl.sv /home/jstine/cvw/src/generic/flop/flopen.sv /home/jstine/cvw/src/generic/flop/flopenrc.sv /home/jstine/cvw/src/generic/flop/synchronizer.sv /home/jstine/cvw/src/generic/flop/flopr.sv /home/jstine/cvw/src/generic/flop/flopenr.sv /home/jstine/cvw/src/generic/flop/flop.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x44.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_2048x64.sv /home/jstine/cvw/src/generic/mem/rom1p1r_128x64.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_64x32.sv /home/jstine/cvw/src/generic/mem/rom1p1r.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x22.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_1024x36.sv /home/jstine/cvw/src/generic/mem/ram1p1rwe.sv /home/jstine/cvw/src/generic/mem/ram1p1rwbe_64x128.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_128x64.sv /home/jstine/cvw/src/generic/mem/ram2p1r1wbe_1024x68.sv /home/jstine/cvw/src/generic/mem/rom1p1r_128x32.sv /home/jstine/cvw/src/lsu/amoalu.sv /home/jstine/cvw/src/lsu/lsu.sv /home/jstine/cvw/src/lsu/subwordwrite.sv /home/jstine/cvw/src/lsu/atomic.sv /home/jstine/cvw/src/lsu/dtim.sv /home/jstine/cvw/src/lsu/lrsc.sv /home/jstine/cvw/src/lsu/endianswap.sv /home/jstine/cvw/src/lsu/swbytemask.sv /home/jstine/cvw/src/lsu/align.sv /home/jstine/cvw/src/lsu/subwordread.sv /home/jstine/cvw/src/lsu/amoread.sv /home/jstine/cvw/src/ieu/alu.sv /home/jstine/cvw/src/ieu/comparator.sv /home/jstine/cvw/src/ieu/extend.sv /home/jstine/cvw/src/ieu/ieu.sv /home/jstine/cvw/src/ieu/regfile.sv /home/jstine/cvw/src/ieu/datapath.sv /home/jstine/cvw/src/ieu/shifter.sv /home/jstine/cvw/src/ieu/controller.sv /home/jstine/cvw/src/ieu/sha/sha512_32.sv /home/jstine/cvw/src/ieu/sha/sha256.sv /home/jstine/cvw/src/ieu/sha/sha512_64.sv /home/jstine/cvw/src/ieu/kmu/zbkb.sv /home/jstine/cvw/src/ieu/kmu/packer.sv /home/jstine/cvw/src/ieu/kmu/zknh32.sv /home/jstine/cvw/src/ieu/kmu/zipper.sv /home/jstine/cvw/src/ieu/kmu/zknde32.sv /home/jstine/cvw/src/ieu/kmu/zknde64.sv /home/jstine/cvw/src/ieu/kmu/zbkx.sv /home/jstine/cvw/src/ieu/kmu/zknh64.sv /home/jstine/cvw/src/ieu/aes/aes32e.sv /home/jstine/cvw/src/ieu/aes/aesinvsbox64.sv /home/jstine/cvw/src/ieu/aes/aesinvmixcolumns32.sv /home/jstine/cvw/src/ieu/aes/aesmixcolumns32.sv /home/jstine/cvw/src/ieu/aes/aes32d.sv /home/jstine/cvw/src/ieu/aes/aessbox8.sv /home/jstine/cvw/src/ieu/aes/aes64ks1i.sv /home/jstine/cvw/src/ieu/aes/aesinvmixcolumns8.sv /home/jstine/cvw/src/ieu/aes/aessbox32.sv /home/jstine/cvw/src/ieu/aes/aes64ks2.sv /home/jstine/cvw/src/ieu/aes/aesinvsbox8.sv /home/jstine/cvw/src/ieu/aes/galoismultforward8.sv /home/jstine/cvw/src/ieu/aes/aes64d.sv /home/jstine/cvw/src/ieu/aes/aesshiftrows64.sv /home/jstine/cvw/src/ieu/aes/galoismultinverse8.sv /home/jstine/cvw/src/ieu/aes/rconlut32.sv /home/jstine/cvw/src/ieu/aes/aes64e.sv /home/jstine/cvw/src/ieu/aes/aesinvshiftrows64.sv /home/jstine/cvw/src/ieu/bmu/clmul.sv /home/jstine/cvw/src/ieu/bmu/popcnt.sv /home/jstine/cvw/src/ieu/bmu/bitmanipalu.sv /home/jstine/cvw/src/ieu/bmu/ext.sv /home/jstine/cvw/src/ieu/bmu/bmuctrl.sv /home/jstine/cvw/src/ieu/bmu/byteop.sv /home/jstine/cvw/src/ieu/bmu/zbb.sv /home/jstine/cvw/src/ieu/bmu/zbc.sv /home/jstine/cvw/src/ieu/bmu/cnt.sv /home/jstine/cvw/src/ieu/bmu/bitreverse.sv /home/jstine/cvw/src/rvvi/triggergen.sv /home/jstine/cvw/src/rvvi/priorityaomux.sv /home/jstine/cvw/src/rvvi/packetizer.sv /home/jstine/cvw/src/rvvi/rvvisynth.sv /home/jstine/cvw/src/rvvi/regchangedetect.sv /home/jstine/cvw/src/rvvi/csrindextoaddr.sv /home/jstine/cvw/src/privileged/csrm.sv /home/jstine/cvw/src/privileged/csrc.sv /home/jstine/cvw/src/privileged/trap.sv /home/jstine/cvw/src/privileged/csrs.sv /home/jstine/cvw/src/privileged/privmode.sv /home/jstine/cvw/src/privileged/privileged.sv /home/jstine/cvw/src/privileged/csri.sv /home/jstine/cvw/src/privileged/csrsr.sv /home/jstine/cvw/src/privileged/csru.sv /home/jstine/cvw/src/privileged/privdec.sv /home/jstine/cvw/src/privileged/privpiperegs.sv /home/jstine/cvw/src/privileged/csr.sv /home/jstine/cvw/src/mdu/mdu.sv /home/jstine/cvw/src/mdu/divstep.sv /home/jstine/cvw/src/mdu/mul.sv /home/jstine/cvw/src/mdu/div.sv /home/jstine/cvw/src/mmu/pmpchecker.sv /home/jstine/cvw/src/mmu/pmachecker.sv /home/jstine/cvw/src/mmu/adrdecs.sv /home/jstine/cvw/src/mmu/hptw.sv /home/jstine/cvw/src/mmu/adrdec.sv /home/jstine/cvw/src/mmu/pmpadrdec.sv /home/jstine/cvw/src/mmu/mmu.sv /home/jstine/cvw/src/mmu/tlb/tlb.sv /home/jstine/cvw/src/mmu/tlb/tlbramline.sv /home/jstine/cvw/src/mmu/tlb/tlbcontrol.sv /home/jstine/cvw/src/mmu/tlb/tlbmixer.sv /home/jstine/cvw/src/mmu/tlb/tlbram.sv /home/jstine/cvw/src/mmu/tlb/tlbcam.sv /home/jstine/cvw/src/mmu/tlb/tlbcamline.sv /home/jstine/cvw/src/mmu/tlb/vm64check.sv /home/jstine/cvw/src/mmu/tlb/tlblru.sv /home/jstine/cvw/src/uncore/rom_ahb.sv /home/jstine/cvw/src/uncore/uart_apb.sv /home/jstine/cvw/src/uncore/pwm_apb.sv /home/jstine/cvw/src/uncore/ahbapbbridge.sv /home/jstine/cvw/src/uncore/gpio_apb.sv /home/jstine/cvw/src/uncore/spi_fifo.sv /home/jstine/cvw/src/uncore/uartPC16550D.sv /home/jstine/cvw/src/uncore/spi_apb.sv /home/jstine/cvw/src/uncore/spi_controller.sv /home/jstine/cvw/src/uncore/ram_ahb.sv /home/jstine/cvw/src/uncore/clint_apb.sv /home/jstine/cvw/src/uncore/plic_apb.sv /home/jstine/cvw/src/cache/cacheway.sv /home/jstine/cvw/src/cache/subcachelineread.sv /home/jstine/cvw/src/cache/cachefsm.sv /home/jstine/cvw/src/cache/cacheLRU.sv /home/jstine/cvw/src/cache/cache.sv /home/jstine/cvw/src/hazard/hazard.sv /home/jstine/cvw/src/fpu/fhazard.sv /home/jstine/cvw/src/fpu/unpackinput.sv /home/jstine/cvw/src/fpu/fmtparams.sv /home/jstine/cvw/src/fpu/fregfile.sv /home/jstine/cvw/src/fpu/packoutput.sv /home/jstine/cvw/src/fpu/fsgninj.sv /home/jstine/cvw/src/fpu/fclassify.sv /home/jstine/cvw/src/fpu/fround.sv /home/jstine/cvw/src/fpu/fcmp.sv /home/jstine/cvw/src/fpu/fli.sv /home/jstine/cvw/src/fpu/fcvt.sv /home/jstine/cvw/src/fpu/fpu.sv /home/jstine/cvw/src/fpu/fctrl.sv /home/jstine/cvw/src/fpu/unpack.sv /home/jstine/cvw/src/fpu/postproc/divshiftcalc.sv /home/jstine/cvw/src/fpu/postproc/fmashiftcalc.sv /home/jstine/cvw/src/fpu/postproc/cvtshiftcalc.sv /home/jstine/cvw/src/fpu/postproc/round.sv /home/jstine/cvw/src/fpu/postproc/shiftcorrection.sv /home/jstine/cvw/src/fpu/postproc/specialcase.sv /home/jstine/cvw/src/fpu/postproc/normshift.sv /home/jstine/cvw/src/fpu/postproc/negateintres.sv /home/jstine/cvw/src/fpu/postproc/resultsign.sv /home/jstine/cvw/src/fpu/postproc/flags.sv /home/jstine/cvw/src/fpu/postproc/roundsign.sv /home/jstine/cvw/src/fpu/postproc/postprocess.sv /home/jstine/cvw/src/fpu/fma/fmaadd.sv /home/jstine/cvw/src/fpu/fma/fmaexpadd.sv /home/jstine/cvw/src/fpu/fma/fmaalign.sv /home/jstine/cvw/src/fpu/fma/fmamult.sv /home/jstine/cvw/src/fpu/fma/fma.sv /home/jstine/cvw/src/fpu/fma/fmalza.sv /home/jstine/cvw/src/fpu/fma/fmasign.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfgen4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrt.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfgen2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtiter.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtstage4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuotfc4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtpostproc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtfsm.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuotfc2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtstage2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc4.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtpreproc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtexpcalc.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc2.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtcycles.sv /home/jstine/cvw/src/fpu/fdivsqrt/fdivsqrtuslc4cmp.sv /home/jstine/cvw/src/wally/wallypipelinedcore.sv /home/jstine/cvw/src/wally/wallypipelinedsoc.sv /home/jstine/cvw/src/ifu/irom.sv /home/jstine/cvw/src/ifu/spill.sv /home/jstine/cvw/src/ifu/decompress.sv /home/jstine/cvw/src/ifu/ifu.sv /home/jstine/cvw/src/ifu/bpred/satCounter2.sv /home/jstine/cvw/src/ifu/bpred/icpred.sv /home/jstine/cvw/src/ifu/bpred/gshare.sv /home/jstine/cvw/src/ifu/bpred/staticbp.sv /home/jstine/cvw/src/ifu/bpred/localbpbasic.sv /home/jstine/cvw/src/ifu/bpred/RASPredictor.sv /home/jstine/cvw/src/ifu/bpred/gsharebasic.sv /home/jstine/cvw/src/ifu/bpred/bpred.sv /home/jstine/cvw/src/ifu/bpred/btb.sv /home/jstine/cvw/src/ifu/bpred/twoBitPredictor.sv /home/jstine/cvw/src/ebu/busfsm.sv /home/jstine/cvw/src/ebu/ahbinterface.sv /home/jstine/cvw/src/ebu/ebufsmarb.sv /home/jstine/cvw/src/ebu/controllerinput.sv /home/jstine/cvw/src/ebu/buscachefsm.sv /home/jstine/cvw/src/ebu/ahbcacheinterface.sv /home/jstine/cvw/src/ebu/ebu.sv build/monitor/uncore.sv ../rtl/wally_monitor_rom.sv ../rtl/wally_monitor_scratchpad.sv tb/tb_monitor.sv 
+# -- Compiling package cvw
+# -- Compiling module lzc
+# -- Compiling module decoder
+# -- Compiling module priorityonehot
+# -- Compiling module csa
+# -- Compiling module counter
+# -- Compiling module binencoder
+# -- Compiling module neg
+# -- Compiling module aplusbeq0
+# -- Compiling module or_rows
+# -- Compiling module adder
+# -- Compiling module onehotdecoder
+# -- Compiling module clockgate
+# -- Compiling module mux2
+# -- Compiling module mux3
+# -- Compiling module mux4
+# -- Compiling module mux5
+# -- Compiling module prioritythermometer
+# -- Compiling module flopenl
+# -- Compiling module flopen
+# -- Compiling module flopenrc
+# -- Compiling module synchronizer
+# -- Compiling module flopr
+# -- Compiling module flopenr
+# -- Compiling module flop
+# -- Compiling module ram1p1rwbe_64x44
+# -- Compiling module ram2p1r1wbe_2048x64
+# -- Compiling module rom1p1r_128x64
+# -- Compiling module ram2p1r1wbe
+# -- Importing package cvw
+# -- Compiling module ram2p1r1wbe_64x32
+# -- Compiling module rom1p1r
+# -- Compiling module ram1p1rwbe
+# -- Compiling module ram1p1rwbe_64x22
+# -- Compiling module ram2p1r1wbe_1024x36
+# -- Compiling module ram1p1rwe
+# -- Compiling module ram1p1rwbe_64x128
+# -- Compiling module ram2p1r1wbe_128x64
+# -- Compiling module ram2p1r1wbe_1024x68
+# -- Compiling module rom1p1r_128x32
+# -- Compiling module amoalu
+# -- Compiling module lsu
+# -- Compiling module subwordwrite
+# -- Compiling module atomic
+# -- Compiling module dtim
+# -- Compiling module lrsc
+# -- Compiling module endianswap
+# -- Compiling module swbytemask
+# -- Compiling module align
+# -- Compiling module subwordread
+# -- Compiling module amoread
+# -- Compiling module alu
+# -- Compiling module comparator
+# -- Compiling module extend
+# -- Compiling module ieu
+# -- Compiling module regfile
+# -- Compiling module datapath
+# -- Compiling module shifter
+# -- Compiling module controller
+# -- Compiling module sha512_32
+# -- Compiling module sha256
+# -- Compiling module sha512_64
+# -- Compiling module zbkb
+# -- Compiling module packer
+# -- Compiling module zknh32
+# -- Compiling module zipper
+# -- Compiling module zknde32
+# -- Compiling module zknde64
+# -- Compiling module zbkx
+# -- Compiling module zknh64
+# -- Compiling module aes32e
+# -- Compiling module aesinvsbox64
+# -- Compiling module aesinvmixcolumns32
+# -- Compiling module aesmixcolumns32
+# -- Compiling module aes32d
+# -- Compiling module aessbox8
+# -- Compiling module aes64ks1i
+# -- Compiling module aesinvmixcolumns8
+# -- Compiling module aessbox32
+# -- Compiling module aes64ks2
+# -- Compiling module aesinvsbox8
+# -- Compiling module galoismultforward8
+# -- Compiling module aes64d
+# -- Compiling module aesshiftrows64
+# -- Compiling module galoismultinverse8
+# -- Compiling module rconlut32
+# -- Compiling module aes64e
+# -- Compiling module aesinvshiftrows64
+# -- Compiling module clmul
+# -- Compiling module popcnt
+# -- Compiling module bitmanipalu
+# -- Compiling module ext
+# -- Compiling module bmuctrl
+# -- Compiling module byteop
+# -- Compiling module zbb
+# -- Compiling module zbc
+# -- Compiling module cnt
+# -- Compiling module bitreverse
+# -- Compiling module triggergen
+# -- Compiling module priorityaomux
+# -- Compiling module packetizer
+# -- Compiling module rvvisynth
+# -- Compiling module regchangedetect
+# -- Compiling module csrindextoaddr
+# -- Compiling module csrm
+# -- Compiling module csrc
+# -- Compiling module trap
+# -- Compiling module csrs
+# -- Compiling module privmode
+# -- Compiling module privileged
+# -- Compiling module csri
+# -- Compiling module csrsr
+# -- Compiling module csru
+# -- Compiling module privdec
+# -- Compiling module privpiperegs
+# -- Compiling module csr
+# -- Compiling module mdu
+# -- Compiling module divstep
+# -- Compiling module mul
+# -- Compiling module div
+# -- Compiling module pmpchecker
+# -- Compiling module pmachecker
+# -- Compiling module adrdecs
+# -- Compiling module hptw
+# -- Compiling module adrdec
+# -- Compiling module pmpadrdec
+# -- Compiling module mmu
+# -- Compiling module tlb
+# -- Compiling module tlbramline
+# -- Compiling module tlbcontrol
+# -- Compiling module tlbmixer
+# -- Compiling module tlbram
+# -- Compiling module tlbcam
+# -- Compiling module tlbcamline
+# -- Compiling module vm64check
+# -- Compiling module tlblru
+# -- Compiling module rom_ahb
+# -- Compiling module uart_apb
+# -- Compiling module pwm_apb
+# -- Compiling module ahbapbbridge
+# -- Compiling module gpio_apb
+# -- Compiling module spi_fifo
+# -- Compiling module uartPC16550D
+# -- Compiling module spi_apb
+# -- Compiling module spi_controller
+# -- Compiling module ram_ahb
+# -- Compiling module clint_apb
+# -- Compiling module plic_apb
+# -- Compiling module cacheway
+# -- Compiling module subcachelineread
+# -- Compiling module cachefsm
+# -- Compiling module cacheLRU
+# -- Compiling module cache
+# -- Compiling module hazard
+# -- Compiling module fhazard
+# -- Compiling module unpackinput
+# -- Compiling module fmtparams
+# -- Compiling module fregfile
+# -- Compiling module packoutput
+# -- Compiling module fsgninj
+# -- Compiling module fclassify
+# -- Compiling module fround
+# -- Compiling module fcmp
+# -- Compiling module fli
+# -- Compiling module fcvt
+# -- Compiling module fpu
+# -- Compiling module fctrl
+# -- Compiling module unpack
+# -- Compiling module divshiftcalc
+# -- Compiling module fmashiftcalc
+# -- Compiling module cvtshiftcalc
+# -- Compiling module round
+# -- Compiling module shiftcorrection
+# -- Compiling module specialcase
+# -- Compiling module normshift
+# -- Compiling module negateintres
+# -- Compiling module resultsign
+# -- Compiling module flags
+# -- Compiling module roundsign
+# -- Compiling module postprocess
+# -- Compiling module fmaadd
+# -- Compiling module fmaexpadd
+# -- Compiling module fmaalign
+# -- Compiling module fmamult
+# -- Compiling module fma
+# -- Compiling module fmalza
+# -- Compiling module fmasign
+# -- Compiling module fdivsqrtfgen4
+# -- Compiling module fdivsqrt
+# -- Compiling module fdivsqrtfgen2
+# -- Compiling module fdivsqrtiter
+# -- Compiling module fdivsqrtstage4
+# -- Compiling module fdivsqrtuotfc4
+# -- Compiling module fdivsqrtpostproc
+# -- Compiling module fdivsqrtfsm
+# -- Compiling module fdivsqrtuotfc2
+# -- Compiling module fdivsqrtstage2
+# -- Compiling module fdivsqrtuslc4
+# -- Compiling module fdivsqrtpreproc
+# -- Compiling module fdivsqrtexpcalc
+# -- Compiling module fdivsqrtuslc2
+# -- Compiling module fdivsqrtcycles
+# -- Compiling module fdivsqrtuslc4cmp
+# -- Compiling module wallypipelinedcore
+# -- Compiling module wallypipelinedsoc
+# -- Compiling module irom
+# -- Compiling module spill
+# -- Compiling module decompress
+# -- Compiling module ifu
+# -- Compiling module satCounter2
+# -- Compiling module icpred
+# -- Compiling module gshare
+# -- Compiling module staticbp
+# -- Compiling module localbpbasic
+# -- Compiling module RASPredictor
+# -- Compiling module gsharebasic
+# -- Compiling module bpred
+# -- Compiling module btb
+# -- Compiling module twoBitPredictor
+# -- Compiling module busfsm
+# -- Compiling module ahbinterface
+# -- Compiling module ebufsmarb
+# -- Compiling module controllerinput
+# -- Compiling module buscachefsm
+# -- Compiling module ahbcacheinterface
+# -- Compiling module ebu
+# -- Compiling module uncore
+# -- Compiling module wally_monitor_rom
+# -- Compiling module wally_monitor_scratchpad
+# -- Compiling module tb_monitor
+# 
+# Top level modules:
+# 	prioritythermometer
+# 	ram2p1r1wbe_2048x64
+# 	rom1p1r_128x64
+# 	ram2p1r1wbe_128x64
+# 	rom1p1r_128x32
+# 	triggergen
+# 	packetizer
+# 	rvvisynth
+# 	rom_ahb
+# 	ram_ahb
+# 	fdivsqrtuslc4
+# 	tb_monitor
+# End time: 09:50:38 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
