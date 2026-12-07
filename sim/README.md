@@ -216,3 +216,19 @@ clean:
 Then run `make -C sim clean` from the repository root. This removes generated
 simulation files and the smoke-test ELF, but preserves the checked-in monitor ROM
 and source files. Preserve any site-specific `modelsim.ini` configuration.
+
+## External SRAM monitor regression (Questa)
+
+From the repo root, after sourcing Wally's setup:
+
+```sh
+make -C sim external-sram-batch
+make -C sim external-sram-gui
+```
+
+These target the optional external SRAM configuration. The testbench
+connects the AHB-to-SRAM controller to a behavioral 32 KiB × 8 SRAM.
+The command stream exercises the original UART monitor checks, then
+uploads and calls a routine from `0x80008000`. The batch run requires
+`Returned 0000002A` before reporting `MONITOR PASS`. The stock ELF smoke
+test and the scratchpad-only monitor targets remain available.

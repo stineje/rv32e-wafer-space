@@ -1,6 +1,7 @@
 CROSS_COMPILE ?= riscv64-unknown-elf-
 PYTHON ?= python3
 UART_DIVISOR ?= 27
+EXTERNAL_SRAM ?= 0
 ARTY_UART_DIVISOR ?= 65
 
 CC = $(CROSS_COMPILE)gcc
@@ -30,7 +31,7 @@ FORCE:
 $(ELF): firmware/start.S firmware/monitor.c firmware/rom.ld Makefile FORCE | $(BUILD)
 	$(PYTHON) -c 'import sys; n = int(sys.argv[1], 0); sys.exit(0 if 1 <= n <= 65535 else "UART_DIVISOR must be 1–65535")' "$(UART_DIVISOR)"
 	$(CC) -march=rv32e -mabi=ilp32e -mno-relax -msmall-data-limit=0 \
-	    -Os -ffreestanding -nostdlib -DUART_DIVISOR=$(UART_DIVISOR) \
+	    -Os -fstack-usage -ffreestanding -DEXTERNAL_SRAM=$(EXTERNAL_SRAM) -nostdlib -DUART_DIVISOR=$(UART_DIVISOR) \
 	    -Wl,-T,firmware/rom.ld firmware/start.S firmware/monitor.c -o $@
 
 $(BIN): $(ELF) FORCE
@@ -51,3 +52,7 @@ $(DISASSEMBLY): $(ELF) FORCE
 
 clean:
 	rm -rf $(BUILD)
+
+.PHONY: external-sram
+external-sram:
+	$(MAKE) BUILD=$(BUILD)/external-sram EXTERNAL_SRAM=1 all

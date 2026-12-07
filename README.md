@@ -188,3 +188,65 @@ still uses Wally's stock RV32E configuration. The Questa monitor targets
 substitute the boot ROM and DFF scratchpad in an isolated uncore override.
 With a compatible Wally checkout and Questa installed, source Wally's
 setup and run `make -C sim monitor-batch` or `make -C sim monitor-gui`.
+
+## Optional off-chip SRAM for program uploads
+
+The external-memory variant retains boot ROM at `0x00001000` and the
+256-byte DFF scratchpad at `0x80000000`. It maps a 32 KiB × 8 asynchronous
+SRAM at `0x80008000`–`0x8000FFFF` for both instruction fetches and data.
+The scratchpad-only ROM remains the default.
+
+Run `make external-sram` to rebuild the SRAM-enabled ROM. In your hardware
+source list, use `build/external-sram/wally_monitor_rom.sv` or the checked-in
+`rtl/wally_monitor_rom_external.sv`, with one ROM module in the build. Enable
+`EXT_MEM_SUPPORTED`, set `EXT_MEM_BASE` to `0x80008000` and
+`EXT_MEM_RANGE` to `0x7FFF`. Keep the RV32E instruction and data paths
+uncached for this monitor. The Questa preparation script applies the
+external-memory map for the corresponding simulation targets.
+
+Connect `rtl/wally_external_sram.sv` to the SoC's external AHB port:
+
+| Controller signal | SoC connection |
+| --- | --- |
+| `HCLK, HRESETn, HREADY, HTRANS, HWRITE, HWDATA, HWSTRB` | Same-named AHB signals |
+| `HSEL`, `HADDR` | `HSELEXT`, `HADDR[14:0]` |
+| `HRDATA`, `HREADYOUT`, `HRESP` | `HRDATAEXT`, `HREADYEXT`, `HRESPEXT` |
+
+At the pad wrapper, route SRAM address and active-low CE, OE and WE to
+the package pads. Connect the eight bidirectional DQ pads to the
+controller's separate input, output and output-enable signals. Choose
+`ACCESS_CYCLES` against the actual SRAM part, bus clock, pad and PCB delays.
+Verify read setup, write pulse and hold timing, and DQ turnaround at
+your I/O voltage before tapeout. The included simulation model checks
+functional accesses and uses idealized SRAM timing.
+
+Link an RV32E/ILP32E application into the external SRAM window with a
+four-byte-aligned entry. Use an application startup routine to initialize
+its own writable state and stack for `GO`. A small routine that preserves
+the RV32E calling convention and returns with `ret` can use `CALL`. Set up
+space for its own stack if needed, since `CALL` initially shares the
+monitor's scratchpad stack. Leave room in the SRAM layout for any
+application stack or data.
+
+Generate an S-record file using eight payload bytes per S3 record:
+
+```sh
+riscv64-unknown-elf-objcopy -O srec --srec-forceS3 --srec-len=8 app.elf app.srec
+```
+
+The loader accepts S3 data and the S7 entry record. GNU objcopy can emit
+header and count records as well; filter the file to S3 and S7 lines before
+sending it:
+
+```sh
+awk '/^S[37]/' app.srec > upload.srec
+```
+
+Enter `LOAD` at the UART prompt and send `upload.srec` as text after the
+monitor requests it. After the monitor prints the entry address, enter
+`GO` or `CALL`. A bad record aborts the load and clears the default entry;
+earlier validated writes stay in SRAM. Restart `LOAD` and resend the file.
+
+With Wally and Questa configured, run `make -C sim external-sram-batch` or
+`make -C sim external-sram-gui`. The regression uploads an eight-byte
+routine, calls it from SRAM, and expects it to return 42.

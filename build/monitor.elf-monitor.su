@@ -1,0 +1,7 @@
+firmware/monitor.c:12:13:putc_uart	0	static
+firmware/monitor.c:24:13:print	8	static
+firmware/monitor.c:73:14:token	0	static
+firmware/monitor.c:87:12:same	0	static
+firmware/monitor.c:101:12:hex	0	static
+firmware/monitor.c:115:13:show_hex	12	static
+firmware/monitor.c:216:6:monitor	68	static

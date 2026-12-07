@@ -150,6 +150,69 @@ static void test_scratchpad(void)
           ? "Scratchpad test passed\r\n" : "Scratchpad test failed\r\n");
 }
 
+#if EXTERNAL_SRAM
+#define APP_BEGIN 0x80008000u
+#define APP_END   0x80010000u
+#define RECORD_DATA_MAX 8u
+
+static int record_byte(const char *text)
+{
+    int high = digit(text[0]), low = digit(text[1]);
+    return high < 0 || low < 0 ? -1 : high * 16 + low;
+}
+
+// Accept checked S3 records of up to eight data bytes and an S7 terminator.
+static unsigned load(void)
+{
+    char line[14 + 2 * RECORD_DATA_MAX];
+    int wrote_data = 0;
+    print("Send S3/S7 records (8 data bytes max). Ctrl-C aborts.\r\n");
+    for (;;) {
+        unsigned len = 0;
+        unsigned char c;
+        do {
+            c = getc_uart();
+            if (c == 3) goto bad_record;
+            if (c == '\r' || c == '\n') break;
+            if (len == sizeof line) goto bad_record;
+            line[len++] = c;
+        } while (1);
+        if (len == 0) continue;
+        if (len < 14 || (len & 1) || line[0] != 'S' ||
+            (line[1] != '3' && line[1] != '7')) goto bad_record;
+        unsigned count = (len - 4) / 2;
+        if (record_byte(line + 2) != (int)count || count > 5 + RECORD_DATA_MAX)
+            goto bad_record;
+        unsigned address = 0, sum = count;
+        unsigned char data[RECORD_DATA_MAX];
+        for (unsigned i = 0; i < count; ++i) {
+            int byte = record_byte(line + 4 + 2 * i);
+            if (byte < 0) goto bad_record;
+            sum += (unsigned)byte;
+            if (i < 4) address = address * 256 + (unsigned)byte;
+            else if (i + 1 < count) data[i - 4] = byte;
+        }
+        if ((sum & 255) != 255 || address < APP_BEGIN || address >= APP_END)
+            goto bad_record;
+        unsigned length = count - 5;
+        if (line[1] == '7') {
+            if (!wrote_data || length || (address & 3)) goto bad_record;
+            print("Entry ");
+            show_hex(address, 8);
+            newline();
+            return address;
+        }
+        if (length > APP_END - address) goto bad_record;
+        for (unsigned i = 0; i < length; ++i) BYTE(address + i) = data[i];
+        wrote_data |= length != 0;
+    }
+
+bad_record:
+    print("Load incomplete\r\n");
+    return 0;
+}
+#endif
+
 void monitor(unsigned baud_divisor)
 {
     uart_init(baud_divisor);
@@ -160,6 +223,9 @@ void monitor(unsigned baud_divisor)
           "University of Nebraska-Lincoln\r\n"
           "Type HELP for commands.\r\n\r\n");
 
+#if EXTERNAL_SRAM
+    unsigned entry = 0;
+#endif
     for (;;) {
         char line[40];
         print("> ");
@@ -177,14 +243,41 @@ void monitor(unsigned baud_divisor)
 
         unsigned first, last;
         if ((same(cmd, "HELP") || same(cmd, "?")) && !*a) {
-            print("MD addr [last]  Dump ROM bytes\r\n"
-                  "TEST            Check scratchpad test word\r\n");
+            print("MD addr [last]  Dump memory bytes\r\n"
+                  "TEST            Check scratchpad test word\r\n"
+#if EXTERNAL_SRAM
+                  "LOAD [T]        Load S3/S7 into SRAM\r\n"
+                  "GO [addr]       Jump to SRAM program\r\n"
+                  "CALL [addr]     Call SRAM routine\r\n"
+#endif
+                  );
         } else if (same(cmd, "MD") && hex(a, &first) &&
                    (*b ? hex(b, &last) : (last = first + 15, 1)) &&
-                   in_range(first, last, ROM_BEGIN, ROM_END)) {
+                   (in_range(first, last, ROM_BEGIN, ROM_END)
+#if EXTERNAL_SRAM
+                    || in_range(first, last, APP_BEGIN, APP_END)
+#endif
+                   )) {
             dump(first, last);
         } else if (same(cmd, "TEST") && !*a) {
             test_scratchpad();
+#if EXTERNAL_SRAM
+        } else if (same(cmd, "LOAD") && (!*a || same(a, "T")) && !*b) {
+            entry = load();
+        } else if ((same(cmd, "GO") || same(cmd, "CALL")) && !*b &&
+                   (*a ? hex(a, &first) : (first = entry, 1)) &&
+                   !(first & 3) && in_range(first, first, APP_BEGIN, APP_END)) {
+            // RV32E profile used here fetches through uncached AHB.
+            if (same(cmd, "CALL")) {
+                unsigned result = ((unsigned (*)(void))first)();
+                print("Returned ");
+                show_hex(result, 8);
+                newline();
+            } else {
+                __asm__ volatile ("jr %0" :: "r"(first) : "memory");
+                __builtin_unreachable();
+            }
+#endif
         } else {
             print("? Command, argument, or address. HELP\r\n");
         }

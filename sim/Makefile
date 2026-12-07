@@ -14,7 +14,8 @@ $(ELF): tests/smoke.S link/wally-rv32e.ld
 run-wally: $(ELF)
 	"$(WSIM)" rv32e "$(abspath $(ELF))" --sim "$(SIMULATOR)"
 
-export WALLY
+EXTERNAL_SRAM ?= 0
+export WALLY EXTERNAL_SRAM
 VSIM ?= vsim
 UART_INPUT ?= tests/monitor_commands.txt
 CYCLES_PER_BIT ?= 864
@@ -23,7 +24,7 @@ CHECK ?= +check_scratchpad
 .PHONY: monitor-build monitor-batch monitor-gui
 monitor-build:
 	@test -n "$(WALLY)" || { echo 'Source Wally setup.sh first'; exit 1; }
-	python3 questa/prepare.py "$(WALLY)"
+	python3 questa/prepare.py "$(WALLY)" "$(EXTERNAL_SRAM)"
 	"$(VSIM)" -c -do questa/compile.do
 
 monitor-batch: monitor-build
@@ -37,3 +38,8 @@ monitor-gui: monitor-build
 clean:
 	rm -rf build work
 	rm -f transcript vsim.wlf modelsim.ini
+
+.PHONY: external-sram-batch external-sram-gui
+external-sram-batch external-sram-gui:
+	$(MAKE) monitor-$(@:external-sram-%=%) EXTERNAL_SRAM=1 \
+	    UART_INPUT=tests/external_sram_commands.txt CHECK="+check_scratchpad +check_external_sram"
