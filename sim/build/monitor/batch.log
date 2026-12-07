@@ -1,5 +1,5 @@
 # vsim -c -voptargs="+acc" -onfinish stop work.tb_monitor "+batch" "+uart_input=tests/external_sram_commands.txt" "+cycles_per_bit=864" "+max_cycles=10000000" "+check_scratchpad" "+check_external_sram" -l build/monitor/batch.log -do "questa/run_batch.do" 
-# Start time: 10:46:29 on Dec 07,2026
+# Start time: 11:07:18 on Dec 07,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
 # Support of the MGLS_LICENSE_FILE and LM_LICENSE_FILE licensing environment variables will be discontinued starting with the 2025.1 release. Please update to using the SALT_LICENSE_SERVER variable.
@@ -139,5 +139,5 @@
 #    Time: 57240300 ns  Iteration: 2  Instance: /tb_monitor
 # Break in NamedBeginStat stimulus at tb/tb_monitor.sv line 145
 # Stopped at tb/tb_monitor.sv line 145
-# End time: 10:47:19 on Dec 07,2026, Elapsed time: 0:00:50
+# End time: 11:08:08 on Dec 07,2026, Elapsed time: 0:00:50
 # Errors: 0, Warnings: 1
