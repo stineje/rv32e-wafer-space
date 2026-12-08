@@ -1,0 +1,80 @@
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_5__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_1__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_14__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg
+          (positive level-sensitive latch clocked by clk)
+Path Group: clk
+Path Type: max
+
+

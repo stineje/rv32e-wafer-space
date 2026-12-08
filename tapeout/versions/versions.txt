@@ -1,0 +1,3 @@
+ec5442f update with SRAM interface - but not onboard SRAM
+c78e9d24a Merge pull request #2143 from davidharrishmc/dh/embench-1.0
+UART_DIVISOR=41 FREQ=25MHz baud=19200 CYCLES_PER_BIT=1312 sim=PASS

@@ -1,0 +1,7 @@
+Clock clk
+ 9.4090 source latency i_chip_core_soc_soc_resetsync_mid_reg_0_/CLK ^
+-7.4200 target latency i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK ^
+-0.0354 CRPR
+--------------
+ 1.9536 setup skew
+

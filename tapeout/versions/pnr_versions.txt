@@ -1,0 +1,15 @@
+PNR job: rv32e_q4080
+
+Pad ring repository base commit:
+0397791ec12ee280ed2575016c2b0113a5ada6ba
+
+
+DC plugin repository commit:
+06aa98e6db33bd2ba8c8f430d765e749c9d6e44c
+
+OpenROAD release: 26Q2
+
+Wafer.space precheck: 1.8.2
+PDK: gf180mcuD
+PDK revision:
+90e033ba34bd5ee3091c8ea0d61c04c5f038fd74
