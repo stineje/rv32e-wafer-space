@@ -1,4 +1,4 @@
-PNR job: rv32e_q4080
+PNR job: rv32e_q4080fp
 
 Pad ring repository base commit:
 0397791ec12ee280ed2575016c2b0113a5ada6ba

@@ -1,7 +1,1 @@
-Startpoint: input_PAD[0] (input port clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
-Path Type: min
-
-
+No paths found.
