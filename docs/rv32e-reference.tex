@@ -1,0 +1,176 @@
+% !TeX program = lualatex
+% Automatic tagging is available in LaTeX formats from November 2025.
+\IfFormatAtLeastTF{2025-11-01}
+  {\DocumentMetadata{lang=en-US, tagging=on}}
+  {\DocumentMetadata{lang=en-US}}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage{lmodern}
+\usepackage{booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={CV-Wally RV32E Reference},
+  pdfdisplaydoctitle=true
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+\section*{CV-Wally RV32E Reference}
+\textbf{Wafer.space GF180MCU SoC and Arty A7-100T prototype}
+
+\subsection*{Base integer instruction set}
+
+RV32E has a 32-bit integer datapath and 16 architectural integer registers,
+\code{x0} through \code{x15}. Register \code{x0} always reads as zero.
+RV32E shares the RV32I instruction encodings. Encodings that name
+\code{x16} through \code{x31} are reserved in RV32E. The 40 base
+instructions are listed below.
+\href{https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32e.html}{RV32E specification}
+and
+\href{https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html}{RV32I instruction definitions}.
+
+\begingroup
+\renewcommand{\arraystretch}{1.22}
+\IfFormatAtLeastTF{2025-11-01}{\tagpdfsetup{table/header-rows={1}}}{}
+\begin{tabularx}{\linewidth}{@{}p{0.30\linewidth}Y@{}}
+\toprule
+\textbf{Category} & \textbf{Instructions} \\
+\midrule
+Upper immediate & \code{LUI}, \code{AUIPC} \\
+Jumps & \code{JAL}, \code{JALR} \\
+Conditional branches & \code{BEQ}, \code{BNE}, \code{BLT}, \code{BGE}, \code{BLTU}, \code{BGEU} \\
+Loads & \code{LB}, \code{LH}, \code{LW}, \code{LBU}, \code{LHU} \\
+Stores & \code{SB}, \code{SH}, \code{SW} \\
+Register operations & \code{ADD}, \code{SUB}, \code{SLT}, \code{SLTU}, \code{XOR}, \code{OR},
+  \code{AND}, \code{SLL}, \code{SRL}, \code{SRA} \\
+Immediate operations & \code{ADDI}, \code{SLTI}, \code{SLTIU}, \code{XORI}, \code{ORI},
+  \code{ANDI}, \code{SLLI}, \code{SRLI}, \code{SRAI} \\
+Ordering and traps & \code{FENCE}, \code{ECALL}, \code{EBREAK} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{Configuration used in this project}
+
+The archived \path{tapeout/rtl/config.vh} selects RV32E with a 32-bit
+AHB bus, boot ROM, UART, 256-byte scratchpad, and an external-memory
+window. The configuration disables multiply/divide, atomics, compressed
+instructions, floating point, CSR access instructions, and \code{FENCE.I}.
+Instruction and data caches are disabled. Keep halfword and word accesses
+naturally aligned.
+
+Build bare-metal software with \code{-march=rv32e -mabi=ilp32e}.
+The assembler expands \code{LI}, \code{MV}, \code{NOP}, and \code{RET}
+into base instructions. C multiplication or division may require
+software routines supplied by the toolchain. Use an RV32E-compatible
+library and link uploaded code into the external-memory window.
+
+\clearpage
+\subsection*{RTL hierarchy and integration}
+
+The project uses the upstream SystemVerilog core at CVW revision
+\href{https://github.com/openhwfoundation/cvw/commit/c78e9d24a5eb6e825d63a83e1f2e94560d632db1}{\code{c78e9d24a}}.
+The five-stage pipeline is implemented by \code{wallypipelinedcore}.
+The \code{wallypipelinedsoc} wrapper connects the core to the uncore and
+its AHB peripherals.
+
+\begingroup
+\renewcommand{\arraystretch}{1.20}
+\IfFormatAtLeastTF{2025-11-01}{\tagpdfsetup{table/header-rows={1}}}{}
+\begin{tabularx}{\linewidth}{@{}p{0.48\linewidth}Y@{}}
+\toprule
+\textbf{File} & \textbf{Role} \\
+\midrule
+\path{tapeout/rtl/chip_top.sv}, \path{tapeout/rtl/chip_core.sv} &
+  GF180 pad ring and mapping from SoC signals to die pads. \\
+\path{tapeout/rtl/rv32e_soc_top_ext.sv} &
+  Instantiates the Wally SoC and connects its external AHB port to the SRAM controller. \\
+\path{tapeout/rtl/uncore.sv} &
+  Decodes the boot ROM, scratchpad, UART, and external-memory window. \\
+\path{tapeout/rtl/wally_external_sram.sv} &
+  Sequences 32-bit AHB transactions onto the byte-wide asynchronous SRAM interface. \\
+\path{fpga/rtl/rv32e_soc_bram.sv}, \path{fpga/rtl/ahb_bram32k.sv} &
+  Implements the FPGA external-memory window as 32 KiB of block RAM, with byte write enables. \\
+\path{fpga/rtl/arty_a7_100t_top.sv} &
+  Supplies the 25 MHz clock, reset, and onboard USB-UART connections. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The following excerpt shows the actual silicon wrapper's AHB-to-SRAM
+connection. The Arty wrapper connects an AHB BRAM slave at the same
+bus interface and uses the same software address window.
+\begin{verbatim}
+wally_external_sram ext_sram (
+  .HCLK, .HRESETn, .HSEL(HSELEXT), .HREADY, .HWRITE, .HTRANS,
+  .HADDR(HADDR[14:0]), .HWDATA, .HWSTRB,
+  .HRDATA(HRDATAEXT), .HREADYOUT(HREADYEXT), .HRESP(HRESPEXT),
+  .sram_addr, .sram_dq_in, .sram_dq_out,
+  .sram_dq_oe, .sram_ce_n, .sram_oe_n, .sram_we_n
+);
+\end{verbatim}
+
+On silicon, the controller drives the 15-bit SRAM address, the
+bidirectional 8-bit data bus, and active-low chip, output, and write
+enables. The physical carrier uses the package bond map for these
+signals. The FPGA build exercises the core, monitor, and AHB memory
+interface using BRAM. Hardware validation of the asynchronous SRAM bus
+requires the silicon carrier or an FPGA configuration with the archived
+controller and physical SRAM.
+
+\clearpage
+\subsection*{Memory map and monitor}
+
+\begingroup
+\renewcommand{\arraystretch}{1.22}
+\IfFormatAtLeastTF{2025-11-01}{\tagpdfsetup{table/header-rows={1}}}{}
+\begin{tabularx}{\linewidth}{@{}p{0.43\linewidth}Y@{}}
+\toprule
+\textbf{Inclusive address range} & \textbf{Function} \\
+\midrule
+\code{0x00001000--0x00001FFF} & Boot ROM. Reset starts at \code{0x00001000}. \\
+\code{0x10000000--0x10000007} & UART registers. \\
+\code{0x80000000--0x800000FF} &
+  Scratchpad. \code{TEST} uses the bottom word and the stack starts at \code{0x80000100}. \\
+\code{0x80008000--0x8000FFFF} &
+  Program and data memory. Off-chip asynchronous SRAM on silicon and BRAM on the Arty. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The archived ROM uses divisor 41 at 25 MHz. Open the terminal at
+\textbf{19200 baud, 8N1}, with local echo and flow control off. Use CR
+or CRLF line endings. After reset, run \code{HELP}, \code{TEST}, and
+\code{MD 1000}. Then enter the following sequence. Wait for the monitor
+prompt before sending \code{CALL}.
+
+\begin{verbatim}
+LOAD
+S30D800080001305A0026780000051
+S70580008000FA
+CALL
+\end{verbatim}
+
+The payload places 42 in the return register \code{a0} and returns to the
+monitor. The expected result is \code{Returned 0000002A}. The sequence is
+also available in \path{sim/tests/external_sram_commands.txt}.
+
+\subsection*{Verification status}
+
+The archived Questa external-SRAM regression records a pass at 25 MHz
+with divisor 41. To rerun the controller test with the behavioral SRAM
+model, use \code{make -C sim external-sram-batch} on the Questa host.
+
+On December 9, 2026, Vivado 2023.2 completed the Arty A7-100T build and
+generated \path{fpga/build/arty_a7_100t_rv32e.bit}. The routed FPGA design
+met its specified 25 MHz timing constraints, with +12.850 ns setup slack,
++0.122 ns hold slack, and zero failing endpoints. The on-board UART test
+has not yet been confirmed.
+
+For source and build details, see \path{tapeout/README.md},
+\path{sim/README.md}, and \path{fpga/README.md}.
+\end{document}
