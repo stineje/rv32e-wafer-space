@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "RV32E")(type "KiCad")(uri "${KIPRJMOD}/RV32E.kicad_sym")(options "")(descr "RV32E carrier symbols"))
+)
