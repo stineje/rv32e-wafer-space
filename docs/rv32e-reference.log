@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.5.2)  9 DEC 2026 12:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.5.2)  9 DEC 2026 12:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -368,7 +368,7 @@ LaTeX Font Info:    ... okay on input line 21.
 
 Package hyperref Info: Link coloring OFF on input line 21.
 LaTeX Font Info:    Trying to load font information for OT1+lmtt on input line 
-28.
+32.
 (/usr/share/texmf/tex/latex/lm/ot1lmtt.fd
 File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -378,7 +378,7 @@ File: ot1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/
 dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rmtt.enc}]
-Underfull \hbox (badness 1048) in paragraph at lines 101--101
+Underfull \hbox (badness 1048) in paragraph at lines 105--105
 []|$\OT1/lmtt/m/n/10.95 fpga / rtl / rv32e _ soc _ bram . sv$\OT1/lmr/m/n/10.95
  , $\OT1/lmtt/m/n/10.95 fpga / rtl / ahb _
  []
@@ -400,7 +400,7 @@ L3 programming layer <2024-01-22>
 Here is how much of TeX's memory you used:
  10400 strings out of 474222
  193447 string characters out of 5748734
- 1934975 words of memory out of 5000000
+ 1935975 words of memory out of 5000000
  32545 multiletter control sequences out of 15000+600000
  584435 words of font info for 53 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -408,7 +408,7 @@ Here is how much of TeX's memory you used:
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></us
 r/share/texmf/fonts/type1/public/lm/lmtt10.pfb>
-Output written on rv32e-reference.pdf (5 pages, 150452 bytes).
+Output written on rv32e-reference.pdf (5 pages, 150543 bytes).
 PDF statistics:
  72 PDF objects out of 1000 (max. 8388607)
  52 compressed objects within 1 object stream
