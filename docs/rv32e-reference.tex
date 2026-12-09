@@ -123,6 +123,130 @@ requires the silicon carrier or an FPGA configuration with the archived
 controller and physical SRAM.
 
 \clearpage
+\subsection*{Reading an instruction word}
+
+The opcode occupies bits 6 through 0. When a format uses them,
+\code{rd}, \code{rs1}, and \code{rs2} occupy bits 11:7, 19:15, and 24:20
+respectively. The decoder uses the opcode to determine which fields are
+operands, then uses \code{funct3} and, where applicable, \code{funct7}
+to select the operation. For example, bits 24:20 are part of the
+immediate in \code{ADDI}, so they are exempt from the RV32E register
+limit for that instruction.
+
+\begingroup
+\renewcommand{\arraystretch}{1.18}
+\IfFormatAtLeastTF{2025-11-01}{\tagpdfsetup{table/header-rows={1}}}{}
+\begin{tabularx}{\linewidth}{@{}p{0.12\linewidth}p{0.18\linewidth}Y@{}}
+\toprule
+\textbf{Format} & \textbf{Examples} & \textbf{Fields from bit 31 to bit 0} \\
+\midrule
+R & ADD, SUB & \code{funct7, rs2, rs1, funct3, rd, opcode} \\
+I & ADDI, LW, JALR & \code{imm[11:0], rs1, funct3, rd, opcode} \\
+S & SW, SB & \code{imm[11:5], rs2, rs1, funct3, imm[4:0], opcode} \\
+B & BEQ, BNE & \code{imm[12|10:5], rs2, rs1, funct3, imm[4:1|11], opcode} \\
+U & LUI, AUIPC & \code{imm[31:12], rd, opcode} \\
+J & JAL & \code{imm[20|10:1|11|19:12], rd, opcode} \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+The branch and jump formats encode offsets with an implicit low zero
+bit. This configuration uses 32-bit instructions, so executable
+targets must be 4-byte aligned. \code{JALR} clears bit 0 of its computed
+target. Shift-immediate instructions use a five-bit shift amount and
+fixed high bits that distinguish the allowed shift operations.
+
+\subsection*{Worked examples}
+
+The following examples assume \code{x5} contains an aligned writable
+address. The first four instructions are representative of the
+repository's \path{sim/tests/smoke.S} test.
+
+\begin{verbatim}
+           # x15 starts at decimal 40
+00278793   addi x15, x15, 2     # x15 becomes 42
+00f2a023   sw   x15, 0(x5)      # store 0x0000002a
+0002a303   lw   x6, 0(x5)       # x6 becomes 42
+00731463   bne  x6, x7, .+8    # redirect only if x6 differs from x7
+00008067   jalr x0, 0(x1)      # RET pseudoinstruction
+\end{verbatim}
+
+For \code{00278793}, the opcode is \code{0x13}, \code{funct3} is zero,
+both register fields are 15, and the sign-extended immediate is 2.
+The integer datapath adds the two operands and writes the result to
+\code{x15}. The result wraps to 32 bits if the sum overflows.
+
+For comparison, if a byte at the address in \code{x5} contains
+\code{0x80}, \code{lb x6,0(x5)} returns \code{0xffffff80} and
+\code{lbu x6,0(x5)} returns \code{0x00000080}. Both read the same
+byte. The load formatter chooses sign or zero extension.
+
+\clearpage
+\subsection*{Following instructions through the Wally RTL}
+
+Use the FPGA build's pinned CVW worktree to inspect the implementation.
+In \path{src/ieu/}, start with \path{controller.sv} for decode and
+control, \path{datapath.sv} for operand selection and writeback, and
+\path{alu.sv} for integer operations. The instruction fetch unit in
+\path{src/ifu/} handles the PC and fetch redirection. The load/store
+unit in \path{src/lsu/} handles data accesses. Stall and flush logic
+keeps the pipeline synchronized when operands or memory responses
+are unavailable.
+
+\begingroup
+\renewcommand{\arraystretch}{1.22}
+\IfFormatAtLeastTF{2025-11-01}{\tagpdfsetup{table/header-rows={1}}}{}
+\begin{tabularx}{\linewidth}{@{}p{0.23\linewidth}Y@{}}
+\toprule
+\textbf{Instruction} & \textbf{RTL action} \\
+\midrule
+\code{ADD}, \code{SUB}, \code{ADDI} &
+Decode selects registers or the immediate. Execute runs the ALU.
+Writeback commits the result if the destination is writable. \\
+\code{LUI}, \code{AUIPC} &
+The immediate generator forms the upper immediate with 12 low zero
+bits. The datapath returns that value for \code{LUI} or adds the
+instruction's PC for \code{AUIPC}. \\
+\code{LW}, \code{SW} &
+Execute adds the base and immediate. The LSU requests the transfer.
+The load selects returned data for writeback. A store uses the source
+register value and has no destination register. \\
+\code{BEQ}, \code{BNE}, \code{BLT}, \code{BLTU} &
+The execute-stage comparison checks equality or less-than. The
+unsigned forms use unsigned operands for comparison. A taken branch
+redirects fetch to the instruction's PC plus the branch offset. \\
+\code{JAL}, \code{JALR} &
+Redirect fetch to the calculated target and select PC plus 4 for the
+link register. A destination of \code{x0} discards the link. \\
+\code{FENCE}, \code{ECALL}, \code{EBREAK} &
+\code{FENCE} specifies ordering constraints for memory or I/O.
+\code{ECALL} and \code{EBREAK} request exceptions. Their outcome
+depends on the platform's trap handling. \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\subsection*{A small SystemVerilog decode example}
+
+This teaching fragment shows the operand fields and behavior for
+\code{ADDI}. In Wally, decode, operand reads, execute, and writeback
+are spread across pipeline stages.
+
+\begin{verbatim}
+assign is_addi = (insn[6:0] == 7'h13) && (insn[14:12] == 3'b000);
+assign rs1 = insn[19:15];
+assign rd  = insn[11:7];
+assign imm = {{20{insn[31]}}, insn[31:20]};
+assign valid_rv32e_addi = is_addi && !rs1[4] && !rd[4];
+assign alu_result = rs1_value + imm;
+assign write_rd = valid_rv32e_addi && (rd != 5'd0);
+\end{verbatim}
+
+Here \code{rs1\_value} is the register-file read value, including zero
+when \code{rs1} is \code{x0}. A full implementation also handles
+pipeline validity, stalls, forwarding, and exceptions.
+
+\clearpage
 \subsection*{Memory map and monitor}
 
 \begingroup
@@ -174,3 +298,4 @@ has not yet been confirmed.
 For source and build details, see \path{tapeout/README.md},
 \path{sim/README.md}, and \path{fpga/README.md}.
 \end{document}
+
