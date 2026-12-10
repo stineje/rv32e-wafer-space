@@ -302,13 +302,5 @@ set_input_transition -min 0.5  [get_ports {bidir_PAD[1]}]
 set_input_transition -max 0.5  [get_ports {bidir_PAD[0]}]
 set_input_transition -min 0.5  [get_ports {bidir_PAD[0]}]
 
-# OSU gp12t3v3 liberty defines an extra combinational arc QN->Q on its three
-# flops (dff_1, dffn_1, dffsr_1) in addition to CLK->Q (and R/S->Q). OpenROAD
-# then treats Q as a load of the QN net and hold buffering on QN nets fails
-# (ODB-1200). Q and QN keep their CLK (and R/S) arcs, so no real path is lost.
-set_disable_timing -from QN -to Q [get_lib_cells {*/gf180mcu_osu_sc_gp12t3v3__dff_1 */gf180mcu_osu_sc_gp12t3v3__dffn_1 */gf180mcu_osu_sc_gp12t3v3__dffsr_1}]
-
-# UART RX is asynchronous to clk and goes into the UART 2-flop synchronizer.
-set_false_path \
-    -from [get_ports {input_PAD[0]}] \
-    -to [get_pins {i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_/D}]
+# UART RX input is asynchronous to clk; it is captured by the 2-flop synchronizer.
+set_false_path -from [get_ports {input_PAD[0]}] -to [get_pins {i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_/D}]

@@ -5,16 +5,16 @@ Cell type report:                       Count       Area
   Power pad                                18  472500.00
   Pad spacer                             1062 3328500.00
   Endcap cell                               4  504100.00
-  Fill cell                            240089 9780364.44
+  Fill cell                            239360 9757497.96
   Tie cell                                375    7560.00
   Buffer                                    1      27.72
-  Clock buffer                           1356   54414.36
-  Timing Repair Buffer                   8080  285248.88
+  Clock buffer                           1387   55540.80
+  Timing Repair Buffer                   8700  302687.28
   Inverter                               1090   23441.04
-  Clock inverter                          417   35675.64
-  Sequential cell                        3719  409260.60
+  Clock inverter                          415   38314.08
+  Sequential cell                        3719  410923.80
   Multi-Input combinational cell        13363  463501.08
-  Total                                269635 16958795.66
+  Total                                269555 16958795.66
 
 Cell instance report:
   gf180mcu_fd_io__asig_5p0                  2   52500.00
@@ -28,34 +28,34 @@ Cell instance report:
   gf180mcu_osu_sc_gp12t3v3__aoi21_1       581   20497.68
   gf180mcu_osu_sc_gp12t3v3__aoi22_1      1900   86184.00
   gf180mcu_fd_io__cor                       4  504100.00
-  gf180mcu_osu_sc_gp12t3v3__buf_1        1757   48704.04
+  gf180mcu_osu_sc_gp12t3v3__buf_1        1761   48814.92
   gf180mcu_fd_io__dvdd                      8  210000.00
   gf180mcu_fd_io__dvss                     10  262500.00
-  gf180mcu_osu_sc_gp12t3v3__buf_2        5060  178516.80
+  gf180mcu_osu_sc_gp12t3v3__buf_2        4967  175235.76
   gf180mcu_fd_io__fill1                    58   20300.00
-  gf180mcu_osu_sc_gp12t3v3__buf_4        1182   56594.16
+  gf180mcu_osu_sc_gp12t3v3__buf_4        1245   59610.60
   gf180mcu_fd_io__fill5                    78  136500.00
-  gf180mcu_osu_sc_gp12t3v3__buf_8          49    3704.40
+  gf180mcu_osu_sc_gp12t3v3__buf_8          43    3250.80
   gf180mcu_fd_io__fill10                  906 3171000.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_1      546   15135.12
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_1     1199   33236.28
   gf180mcu_fd_io__fillnc                   20     700.00
   gf180mcu_fd_io__in_c                     13  341250.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_2      264    9313.92
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_2      293   10337.04
   gf180mcu_fd_io__in_s                      1   26250.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_4      579   27722.52
-  gf180mcu_osu_sc_gp12t3v3__clkinv_1     1024   20643.84
-  gf180mcu_osu_sc_gp12t3v3__clkinv_16     187   23562.00
-  gf180mcu_osu_sc_gp12t3v3__clkinv_2       59    1635.48
-  gf180mcu_osu_sc_gp12t3v3__clkinv_4      114    4596.48
-  gf180mcu_osu_sc_gp12t3v3__clkinv_8      123    8678.88
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_4      580   27770.40
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1     1021   20583.36
+  gf180mcu_osu_sc_gp12t3v3__clkinv_16     230   28980.00
+  gf180mcu_osu_sc_gp12t3v3__clkinv_2       54    1496.88
+  gf180mcu_osu_sc_gp12t3v3__clkinv_4      113    4556.16
+  gf180mcu_osu_sc_gp12t3v3__clkinv_8       87    6138.72
   gf180mcu_osu_sc_gp12t3v3__dff_1        3114  353127.60
-  gf180mcu_osu_sc_gp12t3v3__dffsr_1       110   17463.60
+  gf180mcu_osu_sc_gp12t3v3__dffsr_1       110   19126.80
   gf180mcu_osu_sc_gp12t3v3__dlat_1        495   38669.40
-  gf180mcu_osu_sc_gp12t3v3__fill_1       6810   17161.20
-  gf180mcu_osu_sc_gp12t3v3__fill_16    209202 9489402.72
-  gf180mcu_osu_sc_gp12t3v3__fill_2      12348   62233.92
-  gf180mcu_osu_sc_gp12t3v3__fill_4       6667   84004.20
-  gf180mcu_osu_sc_gp12t3v3__fill_8       5062  127562.40
+  gf180mcu_osu_sc_gp12t3v3__fill_1       6867   17304.84
+  gf180mcu_osu_sc_gp12t3v3__fill_16    208888 9475159.68
+  gf180mcu_osu_sc_gp12t3v3__fill_2      12196   61467.84
+  gf180mcu_osu_sc_gp12t3v3__fill_4       6662   83941.20
+  gf180mcu_osu_sc_gp12t3v3__fill_8       4747  119624.40
   gf180mcu_osu_sc_gp12t3v3__mux2_1       2919  117694.08
   gf180mcu_osu_sc_gp12t3v3__nand2_1      2359   65391.48
   gf180mcu_osu_sc_gp12t3v3__nor2_1       2742   69098.40

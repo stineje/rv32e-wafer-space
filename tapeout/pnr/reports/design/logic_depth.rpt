@@ -1,17 +1,32 @@
-Logic depth: 63
+Logic depth: 69
 
 Critical path drivers:
-  U4320/Y
-  U4319/Y
-  U4318/Y
-  i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_1_/Q
-  wire5633/Y
-  delaybuf_62_clk/Y
-  delaybuf_61_clk/Y
-  delaybuf_63_clk/Y
-  max_length5636/Y
-  delaybuf_64_clk/Y
-  max_length5644/Y
+  U4330/Y
+  U4316/Y
+  place595/Y
+  U4312/Y
+  U4311/Y
+  i_chip_core_soc_soc_core_ieu_c_RdWReg_q_reg_4_/QN
+  clkbuf_leaf_399_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
+  max_length5564/Y
+  wire5565/Y
+  delaybuf_73_clk/Y
+  delaybuf_72_clk/Y
+  delaybuf_71_clk/Y
+  delaybuf_70_clk/Y
+  wire5575/Y
+  wire5576/Y
+  wire5577/Y
+  wire5578/Y
+  wire5579/Y
+  wire5580/Y
+  wire5581/Y
+  wire5582/Y
+  delaybuf_85_clk/Y
+  delaybuf_84_clk/Y
+  delaybuf_83_clk/Y
+  delaybuf_82_clk/Y
+  delaybuf_81_clk/Y
   delaybuf_80_clk/Y
   delaybuf_79_clk/Y
   delaybuf_78_clk/Y
@@ -19,49 +34,40 @@ Critical path drivers:
   delaybuf_76_clk/Y
   delaybuf_75_clk/Y
   delaybuf_74_clk/Y
-  delaybuf_73_clk/Y
-  delaybuf_72_clk/Y
-  delaybuf_71_clk/Y
-  delaybuf_70_clk/Y
-  delaybuf_69_clk/Y
-  delaybuf_68_clk/Y
-  delaybuf_67_clk/Y
-  delaybuf_66_clk/Y
-  delaybuf_65_clk/Y
   clkbuf_5_20_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5265/Y
+  wire5215/Y
   clkbuf_4_10_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5244/Y
-  wire5245/Y
+  wire5194/Y
+  wire5195/Y
   clkbuf_3_5_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5229/Y
+  wire5179/Y
   clkbuf_2_2_1_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5227/Y
-  wire5228/Y
+  wire5177/Y
+  wire5178/Y
   clkbuf_2_2_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5220/Y
+  wire5169/Y
   clkbuf_1_1_1_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5218/Y
-  wire5219/Y
+  wire5167/Y
+  wire5168/Y
   clkbuf_1_1_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
   clkbuf_0_i_chip_core_soc_soc_uncoregen_uncore_PCLK/Y
-  wire5196/Y
-  wire5197/Y
-  wire5198/Y
-  wire5199/Y
-  wire5200/Y
-  wire5201/Y
-  wire5202/Y
-  wire5203/Y
-  wire5204/Y
-  wire5205/Y
-  wire5206/Y
-  wire5207/Y
-  wire5208/Y
-  wire5209/Y
-  wire5210/Y
-  wire5211/Y
-  wire5212/Y
-  wire5213/Y
-  wire5214/Y
+  wire5145/Y
+  wire5146/Y
+  wire5147/Y
+  wire5148/Y
+  wire5149/Y
+  wire5150/Y
+  wire5151/Y
+  wire5152/Y
+  wire5153/Y
+  wire5154/Y
+  wire5155/Y
+  wire5156/Y
+  wire5157/Y
+  wire5158/Y
+  wire5159/Y
+  wire5160/Y
+  wire5161/Y
+  wire5162/Y
+  wire5163/Y
   clk_pad/Y

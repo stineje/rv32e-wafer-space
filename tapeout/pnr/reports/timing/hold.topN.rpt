@@ -1,6 +1,6 @@
-Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_5_
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_9_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_6_
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__0_
           (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
@@ -8,35 +8,50 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.40    7.40   clock network delay (propagated)
-                  0.18    0.00    7.40 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_5_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     4    0.02    0.18    0.41    7.81 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_5_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount[5] (net)
-                  0.18    0.00    7.81 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U141/A (gf180mcu_osu_sc_gp12t3v3__nand2_1)
-     2    0.01    0.13    0.13    7.94 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U141/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n85 (net)
-                  0.13    0.00    7.94 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U142/Sel (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-     1    0.01    0.06    0.08    8.01 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U142/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/N303 (net)
-                  0.06    0.00    8.01 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_6_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  8.01   data arrival time
+                          7.62    7.62   clock network delay (propagated)
+                  0.17    0.00    7.62 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_9_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.13    0.29    7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_9_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg[9] (net)
+                  0.13    0.00    7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U359/B1 (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+     1    0.00    0.08    0.08    7.99 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U359/Y (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n202 (net)
+                  0.08    0.00    7.99 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U360/B (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+     1    0.00    0.05    0.06    8.05 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U360/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n203 (net)
+                  0.05    0.00    8.05 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U361/B (gf180mcu_osu_sc_gp12t3v3__aoi21_1)
+     2    0.01    0.06    0.07    8.12 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U361/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n260 (net)
+                  0.06    0.00    8.12 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U365/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     2    0.03    0.18    0.11    8.23 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U365/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n836 (net)
+                  0.18    0.00    8.23 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U12/A (gf180mcu_osu_sc_gp12t3v3__clkinv_2)
+     2    0.02    0.09    0.11    8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U12/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_2)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1197 (net)
+                  0.09    0.00    8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2249/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.01    0.05    0.15    8.49 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2249/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net2249 (net)
+                  0.05    0.00    8.49 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1564/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.00    0.06    0.03    8.51 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1564/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1445 (net)
+                  0.06    0.00    8.51 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__0_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.51   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          8.14    8.14   clock network delay (propagated)
-                         -0.05    8.09   clock reconvergence pessimism
-                                  8.09 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_6_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.08    8.01   library hold time
-                                  8.01   data required time
+                          8.49    8.49   clock network delay (propagated)
+                         -0.02    8.47   clock reconvergence pessimism
+                                  8.47 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.39   library hold time
+                                  8.39   data required time
 -----------------------------------------------------------------------------
-                                  8.01   data required time
-                                 -8.01   data arrival time
+                                  8.39   data required time
+                                 -8.51   data arrival time
 -----------------------------------------------------------------------------
-                                  0.00   slack (MET)
+                                  0.13   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_24_
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_1_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_18__data_reg_24_
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_2_
           (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
@@ -44,38 +59,44 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.14    7.14   clock network delay (propagated)
-                  0.21    0.00    7.14 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_24_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.01    0.13    0.36    7.50 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_24_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_HWDATA[24] (net)
-                  0.13    0.00    7.50 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2262/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     2    0.03    0.16    0.15    7.65 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2262/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4181 (net)
-                  0.16    0.00    7.65 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U7/A (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-     4    0.04    0.09    0.10    7.75 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U7/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4530 (net)
-                  0.09    0.00    7.75 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2929/B (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-     1    0.01    0.06    0.04    7.79 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2929/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n1769 (net)
-                  0.06    0.00    7.79 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_18__data_reg_24_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.79   data arrival time
+                          7.56    7.56   clock network delay (propagated)
+                  0.18    0.00    7.56 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.01    0.15    0.33    7.89 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt[1] (net)
+                  0.15    0.00    7.89 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6395/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.00    0.04    0.09    7.98 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6395/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6394 (net)
+                  0.04    0.00    7.98 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1187/A (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+     1    0.01    0.08    0.08    8.07 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1187/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n862 (net)
+                  0.08    0.00    8.07 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6396/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     2    0.01    0.05    0.11    8.17 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6396/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6395 (net)
+                  0.05    0.00    8.17 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1189/A2 (gf180mcu_osu_sc_gp12t3v3__oai31_1)
+     1    0.01    0.05    0.15    8.32 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1189/Y (gf180mcu_osu_sc_gp12t3v3__oai31_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1535 (net)
+                  0.05    0.00    8.32 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6397/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.01    0.05    0.09    8.41 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6397/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6396 (net)
+                  0.05    0.00    8.41 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.41   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.89    7.89   clock network delay (propagated)
-                         -0.03    7.86   clock reconvergence pessimism
-                                  7.86 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_18__data_reg_24_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.08    7.78   library hold time
-                                  7.78   data required time
+                          8.41    8.41   clock network delay (propagated)
+                         -0.06    8.35   clock reconvergence pessimism
+                                  8.35 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_2_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.07    8.27   library hold time
+                                  8.27   data required time
 -----------------------------------------------------------------------------
-                                  7.78   data required time
-                                 -7.79   data arrival time
+                                  8.27   data required time
+                                 -8.41   data arrival time
 -----------------------------------------------------------------------------
-                                  0.01   slack (MET)
+                                  0.14   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_7_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_8__data_reg_28_
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__1_
           (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
@@ -83,44 +104,44 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.02    7.02   clock network delay (propagated)
-                  0.19    0.00    7.02 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.01    0.08    0.33    7.35 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_HWDATA[28] (net)
-                  0.08    0.00    7.35 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6126/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-     1    0.00    0.04    0.09    7.44 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6126/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/net6125 (net)
-                  0.04    0.00    7.44 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2254/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     2    0.02    0.11    0.11    7.55 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2254/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4177 (net)
-                  0.11    0.00    7.55 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6127/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-     1    0.01    0.08    0.14    7.69 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6127/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/net6126 (net)
-                  0.08    0.00    7.69 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U52/A (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-     5    0.04    0.07    0.08    7.77 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U52/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4489 (net)
-                  0.07    0.00    7.77 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2561/B (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-     1    0.00    0.05    0.03    7.80 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2561/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n2093 (net)
-                  0.05    0.00    7.80 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_8__data_reg_28_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.80   data arrival time
+                          7.62    7.62   clock network delay (propagated)
+                  0.17    0.00    7.62 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_7_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.02    0.16    0.36    7.98 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_7_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg[7] (net)
+                  0.16    0.00    7.98 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U364/A1 (gf180mcu_osu_sc_gp12t3v3__aoi21_1)
+     3    0.01    0.08    0.18    8.15 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U364/Y (gf180mcu_osu_sc_gp12t3v3__aoi21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n261 (net)
+                  0.08    0.00    8.15 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U368/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     2    0.03    0.18    0.11    8.26 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U368/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n837 (net)
+                  0.18    0.00    8.26 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U8/A (gf180mcu_osu_sc_gp12t3v3__clkinv_2)
+     2    0.02    0.09    0.11    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U8/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_2)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1198 (net)
+                  0.09    0.00    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2233/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     3    0.02    0.06    0.16    8.53 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2233/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net2233 (net)
+                  0.06    0.00    8.53 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1578/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.00    0.05    0.03    8.56 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1578/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1438 (net)
+                  0.05    0.00    8.56 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__1_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.56   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.89    7.89   clock network delay (propagated)
-                         -0.03    7.86   clock reconvergence pessimism
-                                  7.86 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_8__data_reg_28_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.08    7.78   library hold time
-                                  7.78   data required time
+                          8.49    8.49   clock network delay (propagated)
+                         -0.02    8.47   clock reconvergence pessimism
+                                  8.47 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__1_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.39   library hold time
+                                  8.39   data required time
 -----------------------------------------------------------------------------
-                                  7.78   data required time
-                                 -7.80   data arrival time
+                                  8.39   data required time
+                                 -8.56   data arrival time
 -----------------------------------------------------------------------------
-                                  0.02   slack (MET)
+                                  0.17   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_1_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_40__data_reg_28_
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_2_
           (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
 Path Type: min
@@ -128,779 +149,449 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.02    7.02   clock network delay (propagated)
-                  0.19    0.00    7.02 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.01    0.08    0.33    7.35 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_28_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_HWDATA[28] (net)
-                  0.08    0.00    7.35 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6126/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-     1    0.00    0.04    0.09    7.44 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6126/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/net6125 (net)
-                  0.04    0.00    7.44 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2254/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     2    0.02    0.11    0.11    7.55 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U2254/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4177 (net)
-                  0.11    0.00    7.55 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6127/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-     1    0.01    0.08    0.14    7.69 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/hold6127/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/net6126 (net)
-                  0.08    0.00    7.69 v i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U52/A (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-     5    0.04    0.07    0.08    7.77 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U52/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_4)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n4489 (net)
-                  0.07    0.00    7.77 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U3733/B (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-     1    0.01    0.06    0.03    7.81 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/U3733/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_ram_ram/n1069 (net)
-                  0.06    0.00    7.81 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_40__data_reg_28_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.81   data arrival time
+                          7.80    7.80   clock network delay (propagated)
+                  0.15    0.00    7.80 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     6    0.04    0.27    0.43    8.24 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent[1] (net)
+                  0.27    0.00    8.24 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1519/A (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+     2    0.01    0.09    0.11    8.35 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1519/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1169 (net)
+                  0.09    0.00    8.35 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1520/B (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.01    0.06    0.03    8.38 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1520/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1168 (net)
+                  0.06    0.00    8.38 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1521/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     1    0.00    0.04    0.05    8.44 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1521/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1462 (net)
+                  0.04    0.00    8.44 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.44   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.89    7.89   clock network delay (propagated)
-                         -0.03    7.86   clock reconvergence pessimism
-                                  7.86 ^ i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_40__data_reg_28_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.08    7.78   library hold time
-                                  7.78   data required time
+                          8.41    8.41   clock network delay (propagated)
+                         -0.07    8.34   clock reconvergence pessimism
+                                  8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_2_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.07    8.27   library hold time
+                                  8.27   data required time
 -----------------------------------------------------------------------------
-                                  7.78   data required time
-                                 -7.81   data arrival time
+                                  8.27   data required time
+                                 -8.44   data arrival time
 -----------------------------------------------------------------------------
-                                  0.03   slack (MET)
+                                  0.17   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_WriteDataMReg_q_reg_14_
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_1_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_30_
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_2_
           (rising edge-triggered flip-flop clocked by clk)
 Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.80    7.80   clock network delay (propagated)
+                  0.15    0.00    7.80 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.02    0.16    0.34    8.14 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_1_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt[1] (net)
+                  0.16    0.00    8.14 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6414/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.00    0.04    0.09    8.23 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6414/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6413 (net)
+                  0.04    0.00    8.23 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1527/A (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+     2    0.01    0.10    0.10    8.33 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1527/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1182 (net)
+                  0.10    0.00    8.33 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1528/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     2    0.01    0.06    0.07    8.40 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1528/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1177 (net)
+                  0.06    0.00    8.40 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1530/B (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.01    0.05    0.03    8.44 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1530/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1459 (net)
+                  0.05    0.00    8.44 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.44   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.41    8.41   clock network delay (propagated)
+                         -0.07    8.34   clock reconvergence pessimism
+                                  8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_2_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.27   library hold time
+                                  8.27   data required time
+-----------------------------------------------------------------------------
+                                  8.27   data required time
+                                 -8.44   data arrival time
+-----------------------------------------------------------------------------
+                                  0.17   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_sync_reg_4_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.83    7.83   clock network delay (propagated)
+                  0.06    0.00    7.83 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.00    0.12    0.24    8.07 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_reg_4_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_mid_4_ (net)
+                  0.12    0.00    8.07 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6736/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.00    0.04    0.09    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6736/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6735 (net)
+                  0.04    0.00    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6618/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.01    0.05    0.09    8.25 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6618/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6617 (net)
+                  0.05    0.00    8.25 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6389/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.01    0.05    0.09    8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6389/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6388 (net)
+                  0.05    0.00    8.34 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6619/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.01    0.05    0.09    8.43 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6619/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6618 (net)
+                  0.05    0.00    8.43 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_sync_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.43   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.41    8.41   clock network delay (propagated)
+                         -0.07    8.33   clock reconvergence pessimism
+                                  8.33 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_sync_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.26   library hold time
+                                  8.26   data required time
+-----------------------------------------------------------------------------
+                                  8.26   data required time
+                                 -8.43   data arrival time
+-----------------------------------------------------------------------------
+                                  0.17   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_11_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_12_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.68    7.68   clock network delay (propagated)
+                  0.18    0.00    7.68 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_11_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     4    0.02    0.18    0.37    8.05 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_11_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount[11] (net)
+                  0.18    0.00    8.05 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6405/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.00    0.04    0.09    8.14 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6405/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6404 (net)
+                  0.04    0.00    8.14 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U165/A (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+     2    0.01    0.10    0.10    8.24 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U165/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n103 (net)
+                  0.10    0.00    8.24 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6406/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+     1    0.01    0.05    0.11    8.35 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/hold6406/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net6405 (net)
+                  0.05    0.00    8.35 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U166/Sel (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.01    0.05    0.06    8.41 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U166/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/N309 (net)
+                  0.05    0.00    8.41 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_12_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.41   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.37    8.37   clock network delay (propagated)
+                         -0.05    8.32   clock reconvergence pessimism
+                                  8.32 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_12_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.09    8.23   library hold time
+                                  8.23   data required time
+-----------------------------------------------------------------------------
+                                  8.23   data required time
+                                 -8.41   data arrival time
+-----------------------------------------------------------------------------
+                                  0.18   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__5_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.62    7.62   clock network delay (propagated)
+                  0.18    0.00    7.62 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.02    0.16    0.35    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg[3] (net)
+                  0.16    0.00    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/B1 (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+     1    0.00    0.09    0.08    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/Y (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n198 (net)
+                  0.09    0.00    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/B (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+     3    0.01    0.10    0.10    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n270 (net)
+                  0.10    0.00    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.02    0.14    0.07    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1203 (net)
+                  0.14    0.00    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.14    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net2469 (net)
+                  0.04    0.00    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     8    0.05    0.10    0.18    8.54 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net8682 (net)
+                  0.10    0.00    8.55 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1655/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.00    0.05    0.03    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1655/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1361 (net)
+                  0.05    0.00    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.57   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.49    8.49   clock network delay (propagated)
+                         -0.02    8.47   clock reconvergence pessimism
+                                  8.47 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__5_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.39   library hold time
+                                  8.39   data required time
+-----------------------------------------------------------------------------
+                                  8.39   data required time
+                                 -8.57   data arrival time
+-----------------------------------------------------------------------------
+                                  0.18   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__5_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.62    7.62   clock network delay (propagated)
+                  0.18    0.00    7.62 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.02    0.16    0.35    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg[3] (net)
+                  0.16    0.00    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/B1 (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+     1    0.00    0.09    0.08    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/Y (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n198 (net)
+                  0.09    0.00    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/B (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+     3    0.01    0.10    0.10    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n270 (net)
+                  0.10    0.00    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.02    0.14    0.07    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1203 (net)
+                  0.14    0.00    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.14    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net2469 (net)
+                  0.04    0.00    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     8    0.05    0.10    0.18    8.54 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net8682 (net)
+                  0.10    0.00    8.55 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1646/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.00    0.05    0.03    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1646/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1370 (net)
+                  0.05    0.00    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.57   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.49    8.49   clock network delay (propagated)
+                         -0.02    8.47   clock reconvergence pessimism
+                                  8.47 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__5_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.39   library hold time
+                                  8.39   data required time
+-----------------------------------------------------------------------------
+                                  8.39   data required time
+                                 -8.57   data arrival time
+-----------------------------------------------------------------------------
+                                  0.18   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_15__5_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.62    7.62   clock network delay (propagated)
+                  0.18    0.00    7.62 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     3    0.02    0.16    0.35    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg_reg_3_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxshiftreg[3] (net)
+                  0.16    0.00    7.97 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/B1 (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+     1    0.00    0.09    0.08    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U352/Y (gf180mcu_osu_sc_gp12t3v3__aoi22_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n198 (net)
+                  0.09    0.00    8.06 v i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/B (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+     3    0.01    0.10    0.10    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U353/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n270 (net)
+                  0.10    0.00    8.16 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.02    0.14    0.07    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U357/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1203 (net)
+                  0.14    0.00    8.22 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.14    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire2469/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net2469 (net)
+                  0.04    0.00    8.37 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     8    0.05    0.10    0.18    8.54 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/wire8683/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/net8682 (net)
+                  0.10    0.00    8.55 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1656/A (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+     1    0.00    0.06    0.03    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/U1656/Y (gf180mcu_osu_sc_gp12t3v3__mux2_1)
+                                         i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/n1360 (net)
+                  0.06    0.00    8.57 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_15__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                  8.57   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          8.49    8.49   clock network delay (propagated)
+                         -0.02    8.47   clock reconvergence pessimism
+                                  8.47 ^ i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_15__5_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                         -0.08    8.39   library hold time
+                                  8.39   data required time
+-----------------------------------------------------------------------------
+                                  8.39   data required time
+                                 -8.57   data arrival time
+-----------------------------------------------------------------------------
+                                  0.19   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_11_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
                           7.38    7.38   clock network delay (propagated)
-                  0.19    0.00    7.38 ^ i_chip_core_soc_soc_core_ieu_dp_WriteDataMReg_q_reg_14_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.01    0.08    0.24    7.62 v i_chip_core_soc_soc_core_ieu_dp_WriteDataMReg_q_reg_14_/QN (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         n7012 (net)
-                  0.08    0.00    7.62 v U4527/A1 (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-     1    0.01    0.10    0.18    7.80 ^ U4527/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-                                         n3609 (net)
-                  0.10    0.00    7.80 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_30_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.80   data arrival time
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ wire3999/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.01    0.05    0.17   10.20 ^ wire3999/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net3999 (net)
+                  0.05    0.00   10.20 ^ i_chip_core_soc_ext_sram_HRDATA_reg_11_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.20   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.89    7.89   clock network delay (propagated)
-                         -0.04    7.85   clock reconvergence pessimism
-                                  7.85 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_30_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.09    7.76   library hold time
-                                  7.76   data required time
+                          8.52    8.52   clock network delay (propagated)
+                         -0.03    8.49   clock reconvergence pessimism
+                                  8.49 ^ i_chip_core_soc_ext_sram_HRDATA_reg_11_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.46   library removal time
+                                  8.46   data required time
 -----------------------------------------------------------------------------
-                                  7.76   data required time
-                                 -7.80   data arrival time
+                                  8.46   data required time
+                                -10.20   data arrival time
 -----------------------------------------------------------------------------
-                                  0.04   slack (MET)
+                                  1.73   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ifu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_31_
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_31_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.22    7.22   clock network delay (propagated)
-                  0.24    0.00    7.22 ^ i_chip_core_soc_soc_core_ifu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_31_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.02    0.12    0.28    7.50 v i_chip_core_soc_soc_core_ifu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_31_/QN (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         n7088 (net)
-                  0.12    0.00    7.50 v U5021/B0 (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-     1    0.00    0.10    0.10    7.60 ^ U5021/Y (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-                                         n3514 (net)
-                  0.10    0.00    7.60 ^ i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_31_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.60   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.69    7.69   clock network delay (propagated)
-                         -0.06    7.63   clock reconvergence pessimism
-                                  7.63 ^ i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_31_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.09    7.54   library hold time
-                                  7.54   data required time
------------------------------------------------------------------------------
-                                  7.54   data required time
-                                 -7.60   data arrival time
------------------------------------------------------------------------------
-                                  0.06   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_10_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_10_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.31    7.31   clock network delay (propagated)
-                  0.15    0.00    7.31 ^ i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_10_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.10    0.27    7.58 v i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_10_/QN (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         n6818 (net)
-                  0.10    0.00    7.58 v wire9226/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.03    0.10    0.17    7.76 v wire9226/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9225 (net)
-                  0.10    0.00    7.76 v hold6128/A (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-     1    0.02    0.11    0.16    7.92 v hold6128/Y (gf180mcu_osu_sc_gp12t3v3__clkbuf_1)
-                                         net6127 (net)
-                  0.11    0.00    7.92 v U6805/B0 (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-     1    0.01    0.13    0.13    8.04 ^ U6805/Y (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-                                         n3120 (net)
-                  0.13    0.00    8.04 ^ i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_10_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  8.04   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          8.08    8.08   clock network delay (propagated)
-                         -0.04    8.04   clock reconvergence pessimism
-                                  8.04 ^ i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_10_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.09    7.95   library hold time
-                                  7.95   data required time
------------------------------------------------------------------------------
-                                  7.95   data required time
-                                 -8.04   data arrival time
------------------------------------------------------------------------------
-                                  0.10   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_25_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_25_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.49    7.49   clock network delay (propagated)
-                  0.15    0.00    7.49 ^ i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_25_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     3    0.04    0.24    0.38    7.87 v i_chip_core_soc_soc_core_ieu_dp_IEUResultMReg_q_reg_25_/QN (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         n6821 (net)
-                  0.24    0.00    7.88 v U6820/B0 (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-     1    0.01    0.12    0.16    8.03 ^ U6820/Y (gf180mcu_osu_sc_gp12t3v3__oai22_1)
-                                         n3105 (net)
-                  0.12    0.00    8.03 ^ i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_25_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  8.03   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          8.06    8.06   clock network delay (propagated)
-                         -0.04    8.02   clock reconvergence pessimism
-                                  8.02 ^ i_chip_core_soc_soc_core_ieu_dp_IFResultWReg_q_reg_25_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.09    7.93   library hold time
-                                  7.93   data required time
------------------------------------------------------------------------------
-                                  7.93   data required time
-                                 -8.03   data arrival time
------------------------------------------------------------------------------
-                                  0.10   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_26_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_26_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.41    7.41   clock network delay (propagated)
-                  0.16    0.00    7.41 ^ i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_26_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     3    0.04    0.22    0.37    7.77 v i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_26_/QN (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         n7017 (net)
-                  0.22    0.00    7.78 v U7090/A0 (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-     1    0.00    0.05    0.15    7.93 ^ U7090/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-                                         n2963 (net)
-                  0.05    0.00    7.93 ^ i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_26_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  7.93   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.94    7.94   clock network delay (propagated)
-                         -0.04    7.90   clock reconvergence pessimism
-                                  7.90 ^ i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_26_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.08    7.82   library hold time
-                                  7.82   data required time
------------------------------------------------------------------------------
-                                  7.82   data required time
-                                 -7.93   data arrival time
------------------------------------------------------------------------------
-                                  0.11   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_11_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_core_ieu_c_RdEReg_q_reg_4_
-          (rising edge-triggered flip-flop clocked by clk)
-Path Group: clk
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_7_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
                           7.38    7.38   clock network delay (propagated)
-                  0.22    0.00    7.38 ^ i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_11_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     2    0.01    0.13    0.36    7.74 ^ i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_11_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_core_InstrD[11] (net)
-                  0.13    0.00    7.74 ^ U5210/B (gf180mcu_osu_sc_gp12t3v3__nand2_1)
-     2    0.03    0.29    0.24    7.98 v U5210/Y (gf180mcu_osu_sc_gp12t3v3__nand2_1)
-                                         n5147 (net)
-                  0.29    0.00    7.98 v U6036/B (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-     1    0.01    0.10    0.11    8.10 ^ U6036/Y (gf180mcu_osu_sc_gp12t3v3__oai21_1)
-                                         n3292 (net)
-                  0.10    0.00    8.10 ^ i_chip_core_soc_soc_core_ieu_c_RdEReg_q_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                  8.10   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          8.10    8.10   clock network delay (propagated)
-                         -0.04    8.07   clock reconvergence pessimism
-                                  8.07 ^ i_chip_core_soc_soc_core_ieu_c_RdEReg_q_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                         -0.09    7.98   library hold time
-                                  7.98   data required time
------------------------------------------------------------------------------
-                                  7.98   data required time
-                                 -8.10   data arrival time
------------------------------------------------------------------------------
-                                  0.12   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_6_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
                                          i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_6_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.96    7.96   clock network delay (propagated)
-                         -0.04    7.93   clock reconvergence pessimism
-                                  7.93 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_6_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.90   library removal time
-                                  7.90   data required time
------------------------------------------------------------------------------
-                                  7.90   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.32   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_1_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_1_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.96    7.96   clock network delay (propagated)
-                         -0.04    7.93   clock reconvergence pessimism
-                                  7.93 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_1_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.90   library removal time
-                                  7.90   data required time
------------------------------------------------------------------------------
-                                  7.90   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.32   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_3_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_3_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.96    7.96   clock network delay (propagated)
-                         -0.04    7.93   clock reconvergence pessimism
-                                  7.93 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.90   library removal time
-                                  7.90   data required time
------------------------------------------------------------------------------
-                                  7.90   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.32   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_4_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_4_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.95    7.95   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
------------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.33   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_7_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_7_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.95    7.95   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_7_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
------------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.33   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_0_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_0_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.95    7.95   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
------------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.33   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_5_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-    10    0.07    0.44    0.34   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/U4/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-                                         i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/n4145 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_5_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
-
-                          0.00    0.00   clock clk (rise edge)
-                          7.95    7.95   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_soc_uncoregen_uncore_bootrom_bootrom/word_index_reg_5_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
------------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
------------------------------------------------------------------------------
-                                  2.33   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
-            (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_6_
-          (removal check against rising-edge clock clk)
-Path Group: asynchronous
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                          0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
-                                         i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     9    0.07    0.44    0.34   10.21 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
                                          n7178 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_ext_sram_HRDATA_reg_6_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
+                  0.21    0.00   10.03 ^ max_length4000/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.16   10.19 ^ max_length4000/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4000 (net)
+                  0.04    0.00   10.19 ^ wire9270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.16    0.19   10.38 ^ wire9270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9269 (net)
+                  0.16    0.00   10.38 ^ i_chip_core_soc_ext_sram_HRDATA_reg_7_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.38   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.94    7.94   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_ext_sram_HRDATA_reg_6_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
+                          8.54    8.54   clock network delay (propagated)
+                         -0.03    8.51   clock reconvergence pessimism
+                                  8.51 ^ i_chip_core_soc_ext_sram_HRDATA_reg_7_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.48   library removal time
+                                  8.48   data required time
 -----------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
+                                  8.48   data required time
+                                -10.38   data arrival time
 -----------------------------------------------------------------------------
-                                  2.33   slack (MET)
+                                  1.90   slack (MET)
 
 
 Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_ext_sram_word_addr_reg_5_
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_25_
           (removal check against rising-edge clock clk)
 Path Group: asynchronous
 Path Type: min
@@ -908,65 +599,71 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
                                          i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     9    0.07    0.44    0.34   10.21 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
                                          n7178 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_ext_sram_word_addr_reg_5_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
+                  0.21    0.00   10.03 ^ wire3999/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.01    0.05    0.17   10.20 ^ wire3999/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net3999 (net)
+                  0.05    0.00   10.20 ^ wire9265/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+    10    0.08    0.14    0.21   10.40 ^ wire9265/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net9264 (net)
+                  0.14    0.00   10.40 ^ i_chip_core_soc_ext_sram_HRDATA_reg_25_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.40   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.94    7.94   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_ext_sram_word_addr_reg_5_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
+                          8.52    8.52   clock network delay (propagated)
+                         -0.03    8.49   clock reconvergence pessimism
+                                  8.49 ^ i_chip_core_soc_ext_sram_HRDATA_reg_25_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.46   library removal time
+                                  8.46   data required time
 -----------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
+                                  8.46   data required time
+                                -10.40   data arrival time
 -----------------------------------------------------------------------------
-                                  2.34   slack (MET)
+                                  1.94   slack (MET)
 
 
 Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
             (rising edge-triggered flip-flop clocked by clk)
-Endpoint: i_chip_core_soc_ext_sram_word_addr_reg_4_
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_10_
           (removal check against rising-edge clock clk)
 Path Group: asynchronous
 Path Type: min
@@ -974,205 +671,510 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                           0.00    0.00   clock clk (rise edge)
-                          7.42    7.42   clock network delay (propagated)
-                  0.23    0.00    7.42 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
-     1    0.01    0.13    0.65    8.07 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
                                          i_chip_core_soc_soc_n16 (net)
-                  0.13    0.00    8.07 v wire9203/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.13    0.21    8.28 v wire9203/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9202 (net)
-                  0.13    0.00    8.28 v wire4469/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.04    0.12    0.20    8.48 v wire4469/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4469 (net)
-                  0.12    0.00    8.48 v max_length9149/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.03    0.08    0.17    8.65 v max_length9149/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net9148 (net)
-                  0.08    0.00    8.65 v place631/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.07    0.12    8.78 v place631/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net631 (net)
-                  0.07    0.00    8.78 v wire4271/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.09    0.14    8.91 v wire4271/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net4271 (net)
-                  0.09    0.00    8.91 v wire8932/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
-     1    0.01    0.08    0.14    9.05 v wire8932/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
-                                         net8931 (net)
-                  0.08    0.00    9.05 v wire4270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     1    0.01    0.04    0.12    9.17 v wire4270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4270 (net)
-                  0.04    0.00    9.17 v wire8813/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     3    0.02    0.08    0.14    9.31 v wire8813/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net8812 (net)
-                  0.08    0.00    9.32 v wire4269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     5    0.05    0.15    0.21    9.53 v wire4269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4269 (net)
-                  0.15    0.00    9.53 v max_length4268/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     4    0.03    0.10    0.19    9.72 v max_length4268/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4268 (net)
-                  0.10    0.00    9.72 v wire4255/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
-     2    0.02    0.07    0.15    9.87 v wire4255/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
-                                         net4255 (net)
-                  0.07    0.00    9.87 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
-     9    0.07    0.44    0.34   10.21 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
                                          n7178 (net)
-                  0.44    0.00   10.21 ^ i_chip_core_soc_ext_sram_word_addr_reg_4_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                                 10.21   data arrival time
+                  0.21    0.00   10.03 ^ wire3999/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.01    0.05    0.17   10.20 ^ wire3999/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net3999 (net)
+                  0.05    0.00   10.20 ^ wire9265/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+    10    0.08    0.14    0.21   10.40 ^ wire9265/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net9264 (net)
+                  0.14    0.00   10.40 ^ i_chip_core_soc_ext_sram_HRDATA_reg_10_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.40   data arrival time
 
                           0.00    0.00   clock clk (rise edge)
-                          7.94    7.94   clock network delay (propagated)
-                         -0.04    7.91   clock reconvergence pessimism
-                                  7.91 ^ i_chip_core_soc_ext_sram_word_addr_reg_4_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
-                         -0.03    7.88   library removal time
-                                  7.88   data required time
+                          8.52    8.52   clock network delay (propagated)
+                         -0.03    8.49   clock reconvergence pessimism
+                                  8.49 ^ i_chip_core_soc_ext_sram_HRDATA_reg_10_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.46   library removal time
+                                  8.46   data required time
 -----------------------------------------------------------------------------
-                                  7.88   data required time
-                                -10.21   data arrival time
+                                  8.46   data required time
+                                -10.40   data arrival time
 -----------------------------------------------------------------------------
-                                  2.34   slack (MET)
+                                  1.94   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4349 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_write_data_reg_18_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.00    0.04    0.25   47.67 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched (net)
-                  0.04    0.00   47.67 ^ U4349/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.67   data arrival time
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ max_length4007/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.17   10.20 ^ max_length4007/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4007 (net)
+                  0.05    0.00   10.20 ^ wire9268/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     8    0.06    0.11    0.19   10.39 ^ wire9268/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net9267 (net)
+                  0.11    0.00   10.39 ^ wire4001/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     4    0.03    0.07    0.17   10.56 ^ wire4001/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4001 (net)
+                  0.07    0.00   10.56 ^ i_chip_core_soc_ext_sram_write_data_reg_18_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.56   data arrival time
 
-                          0.00    0.00   clock clk' (fall edge)
-                          6.22    6.22   clock network delay (propagated)
-                         -0.05    6.17   clock reconvergence pessimism
-                                  6.17 v U4349/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.17   clock gating hold time
-                                  6.17   data required time
+                          0.00    0.00   clock clk (rise edge)
+                          8.55    8.55   clock network delay (propagated)
+                         -0.03    8.52   clock reconvergence pessimism
+                                  8.52 ^ i_chip_core_soc_ext_sram_write_data_reg_18_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.50   library removal time
+                                  8.50   data required time
 -----------------------------------------------------------------------------
-                                  6.17   data required time
-                                -47.67   data arrival time
+                                  8.50   data required time
+                                -10.56   data arrival time
 -----------------------------------------------------------------------------
-                                 41.50   slack (MET)
+                                  2.07   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4347 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_3_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.00    0.04    0.25   47.67 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched (net)
-                  0.04    0.00   47.67 ^ U4347/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.67   data arrival time
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ max_length4000/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.16   10.19 ^ max_length4000/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4000 (net)
+                  0.04    0.00   10.19 ^ wire9270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.16    0.19   10.38 ^ wire9270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9269 (net)
+                  0.16    0.00   10.38 ^ max_length3997/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+    10    0.07    0.13    0.23   10.60 ^ max_length3997/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net3997 (net)
+                  0.13    0.00   10.61 ^ i_chip_core_soc_ext_sram_HRDATA_reg_3_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.61   data arrival time
 
-                          0.00    0.00   clock clk' (fall edge)
-                          6.22    6.22   clock network delay (propagated)
-                         -0.05    6.17   clock reconvergence pessimism
-                                  6.17 v U4347/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.17   clock gating hold time
-                                  6.17   data required time
+                          0.00    0.00   clock clk (rise edge)
+                          8.54    8.54   clock network delay (propagated)
+                         -0.03    8.51   clock reconvergence pessimism
+                                  8.51 ^ i_chip_core_soc_ext_sram_HRDATA_reg_3_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.48   library removal time
+                                  8.48   data required time
 -----------------------------------------------------------------------------
-                                  6.17   data required time
-                                -47.67   data arrival time
+                                  8.48   data required time
+                                -10.61   data arrival time
 -----------------------------------------------------------------------------
-                                 41.51   slack (MET)
+                                  2.13   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_14__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4341 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_19_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_14__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.00    0.04    0.26   47.68 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_14__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_14__cg_EnLatched (net)
-                  0.04    0.00   47.68 ^ U4341/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.68   data arrival time
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ max_length4000/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.16   10.19 ^ max_length4000/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4000 (net)
+                  0.04    0.00   10.19 ^ wire9270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.16    0.19   10.38 ^ wire9270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9269 (net)
+                  0.16    0.00   10.38 ^ max_length9269/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.17    0.21   10.59 ^ max_length9269/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9268 (net)
+                  0.17    0.00   10.59 ^ i_chip_core_soc_ext_sram_HRDATA_reg_19_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.59   data arrival time
 
-                          0.00    0.00   clock clk' (fall edge)
-                          6.22    6.22   clock network delay (propagated)
-                         -0.05    6.17   clock reconvergence pessimism
-                                  6.17 v U4341/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.17   clock gating hold time
-                                  6.17   data required time
+                          0.00    0.00   clock clk (rise edge)
+                          8.52    8.52   clock network delay (propagated)
+                         -0.03    8.49   clock reconvergence pessimism
+                                  8.49 ^ i_chip_core_soc_ext_sram_HRDATA_reg_19_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.46   library removal time
+                                  8.46   data required time
 -----------------------------------------------------------------------------
-                                  6.17   data required time
-                                -47.68   data arrival time
+                                  8.46   data required time
+                                -10.59   data arrival time
 -----------------------------------------------------------------------------
-                                 41.51   slack (MET)
+                                  2.13   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4343 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_word_addr_reg_0_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.00    0.04    0.25   47.68 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched (net)
-                  0.04    0.00   47.68 ^ U4343/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.68   data arrival time
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ max_length4000/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     1    0.01    0.04    0.16   10.19 ^ max_length4000/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4000 (net)
+                  0.04    0.00   10.19 ^ wire9270/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.16    0.19   10.38 ^ wire9270/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9269 (net)
+                  0.16    0.00   10.38 ^ max_length3997/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+    10    0.07    0.13    0.23   10.60 ^ max_length3997/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net3997 (net)
+                  0.13    0.00   10.61 ^ i_chip_core_soc_ext_sram_word_addr_reg_0_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.61   data arrival time
 
-                          0.00    0.00   clock clk' (fall edge)
-                          6.21    6.21   clock network delay (propagated)
-                         -0.05    6.16   clock reconvergence pessimism
-                                  6.16 v U4343/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.16   clock gating hold time
-                                  6.16   data required time
+                          0.00    0.00   clock clk (rise edge)
+                          8.51    8.51   clock network delay (propagated)
+                         -0.03    8.48   clock reconvergence pessimism
+                                  8.48 ^ i_chip_core_soc_ext_sram_word_addr_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.45   library removal time
+                                  8.45   data required time
 -----------------------------------------------------------------------------
-                                  6.16   data required time
-                                -47.68   data arrival time
+                                  8.45   data required time
+                                -10.61   data arrival time
 -----------------------------------------------------------------------------
-                                 41.52   slack (MET)
+                                  2.16   slack (MET)
 
 
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4340 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_write_data_reg_13_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
 Path Type: min
 
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.01    0.05    0.26   47.68 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched (net)
-                  0.05    0.00   47.68 ^ U4340/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.68   data arrival time
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ max_length4007/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.17   10.20 ^ max_length4007/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4007 (net)
+                  0.05    0.00   10.20 ^ wire9268/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     8    0.06    0.11    0.19   10.39 ^ wire9268/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net9267 (net)
+                  0.11    0.00   10.39 ^ wire4001/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     4    0.03    0.07    0.17   10.56 ^ wire4001/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4001 (net)
+                  0.07    0.00   10.56 ^ wire9106/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+    11    0.08    0.14    0.22   10.78 ^ wire9106/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net9105 (net)
+                  0.14    0.00   10.79 ^ i_chip_core_soc_ext_sram_write_data_reg_13_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.79   data arrival time
 
-                          0.00    0.00   clock clk' (fall edge)
-                          6.21    6.21   clock network delay (propagated)
-                         -0.05    6.16   clock reconvergence pessimism
-                                  6.16 v U4340/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.16   clock gating hold time
-                                  6.16   data required time
+                          0.00    0.00   clock clk (rise edge)
+                          8.65    8.65   clock network delay (propagated)
+                         -0.03    8.62   clock reconvergence pessimism
+                                  8.62 ^ i_chip_core_soc_ext_sram_write_data_reg_13_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    8.59   library removal time
+                                  8.59   data required time
 -----------------------------------------------------------------------------
-                                  6.16   data required time
-                                -47.68   data arrival time
+                                  8.59   data required time
+                                -10.79   data arrival time
 -----------------------------------------------------------------------------
-                                 41.53   slack (MET)
+                                  2.19   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_resetsync_sync_reg_0_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: i_chip_core_soc_ext_sram_HRDATA_reg_26_
+          (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock clk (rise edge)
+                          7.38    7.38   clock network delay (propagated)
+                  0.18    0.00    7.38 ^ i_chip_core_soc_soc_resetsync_sync_reg_0_/CLK (gf180mcu_osu_sc_gp12t3v3__dff_1)
+     1    0.01    0.19    0.55    7.93 v i_chip_core_soc_soc_resetsync_sync_reg_0_/Q (gf180mcu_osu_sc_gp12t3v3__dff_1)
+                                         i_chip_core_soc_soc_n16 (net)
+                  0.19    0.00    7.93 v wire4467/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.15    8.09 v wire4467/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4467 (net)
+                  0.05    0.00    8.09 v wire9819/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.12    0.18    8.26 v wire9819/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9818 (net)
+                  0.12    0.00    8.26 v wire4458/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.01    0.05    0.13    8.40 v wire4458/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4458 (net)
+                  0.05    0.00    8.40 v wire9808/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.04    0.11    0.17    8.57 v wire9808/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9807 (net)
+                  0.11    0.00    8.57 v place636/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.02    0.12    0.17    8.74 v place636/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net636 (net)
+                  0.12    0.00    8.74 v wire4193/A (gf180mcu_osu_sc_gp12t3v3__buf_1)
+     1    0.03    0.17    0.21    8.95 v wire4193/Y (gf180mcu_osu_sc_gp12t3v3__buf_1)
+                                         net4193 (net)
+                  0.17    0.00    8.95 v wire4192/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     1    0.02    0.06    0.16    9.11 v wire4192/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4192 (net)
+                  0.06    0.00    9.11 v wire9693/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     2    0.03    0.09    0.16    9.27 v wire9693/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9692 (net)
+                  0.09    0.00    9.27 v wire4191/A (gf180mcu_osu_sc_gp12t3v3__buf_4)
+     2    0.02    0.05    0.16    9.43 v wire4191/Y (gf180mcu_osu_sc_gp12t3v3__buf_4)
+                                         net4191 (net)
+                  0.05    0.00    9.43 v wire9617/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     7    0.05    0.14    0.19    9.62 v wire9617/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net9616 (net)
+                  0.14    0.00    9.62 v wire4189/A (gf180mcu_osu_sc_gp12t3v3__buf_2)
+     4    0.05    0.14    0.21    9.84 v wire4189/Y (gf180mcu_osu_sc_gp12t3v3__buf_2)
+                                         net4189 (net)
+                  0.14    0.00    9.84 v U3793/A (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+     5    0.03    0.21    0.19   10.03 ^ U3793/Y (gf180mcu_osu_sc_gp12t3v3__clkinv_1)
+                                         n7178 (net)
+                  0.21    0.00   10.03 ^ i_chip_core_soc_ext_sram_HRDATA_reg_26_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                                 10.03   data arrival time
+
+                          0.00    0.00   clock clk (rise edge)
+                          7.89    7.89   clock network delay (propagated)
+                         -0.03    7.85   clock reconvergence pessimism
+                                  7.85 ^ i_chip_core_soc_ext_sram_HRDATA_reg_26_/CLK (gf180mcu_osu_sc_gp12t3v3__dffsr_1)
+                         -0.03    7.82   library removal time
+                                  7.82   data required time
+-----------------------------------------------------------------------------
+                                  7.82   data required time
+                                -10.03   data arrival time
+-----------------------------------------------------------------------------
+                                  2.21   slack (MET)
 
 
 Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg
@@ -1184,24 +1186,111 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                          40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.01    0.09    0.29   47.71 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.00    0.04    0.25   47.63 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
                                          i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_7__cg_EnLatched (net)
-                  0.09    0.00   47.71 ^ U4348/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.71   data arrival time
+                  0.04    0.00   47.63 ^ U4348/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.63   data arrival time
 
                           0.00    0.00   clock clk' (fall edge)
-                          6.22    6.22   clock network delay (propagated)
-                         -0.05    6.17   clock reconvergence pessimism
-                                  6.17 v U4348/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.17   clock gating hold time
-                                  6.17   data required time
+                          6.26    6.26   clock network delay (propagated)
+                         -0.05    6.21   clock reconvergence pessimism
+                                  6.21 v U4348/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.21   clock gating hold time
+                                  6.21   data required time
 -----------------------------------------------------------------------------
-                                  6.17   data required time
-                                -47.71   data arrival time
+                                  6.21   data required time
+                                -47.63   data arrival time
 -----------------------------------------------------------------------------
-                                 41.54   slack (MET)
+                                 41.42   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4343 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.05    0.25   47.64 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_12__cg_EnLatched (net)
+                  0.05    0.00   47.64 ^ U4343/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.64   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.26    6.26   clock network delay (propagated)
+                         -0.05    6.21   clock reconvergence pessimism
+                                  6.21 v U4343/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.21   clock gating hold time
+                                  6.21   data required time
+-----------------------------------------------------------------------------
+                                  6.21   data required time
+                                -47.64   data arrival time
+-----------------------------------------------------------------------------
+                                 41.43   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_4__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4351 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_4__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.05    0.25   47.64 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_4__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_4__cg_EnLatched (net)
+                  0.05    0.00   47.64 ^ U4351/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.64   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.26    6.26   clock network delay (propagated)
+                         -0.05    6.21   clock reconvergence pessimism
+                                  6.21 v U4351/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.21   clock gating hold time
+                                  6.21   data required time
+-----------------------------------------------------------------------------
+                                  6.21   data required time
+                                -47.64   data arrival time
+-----------------------------------------------------------------------------
+                                 41.43   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4347 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.00    0.04    0.25   47.63 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_8__cg_EnLatched (net)
+                  0.04    0.00   47.63 ^ U4347/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.63   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.16    6.16   clock network delay (propagated)
+                         -0.05    6.10   clock reconvergence pessimism
+                                  6.10 v U4347/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.10   clock gating hold time
+                                  6.10   data required time
+-----------------------------------------------------------------------------
+                                  6.10   data required time
+                                -47.63   data arrival time
+-----------------------------------------------------------------------------
+                                 41.53   slack (MET)
 
 
 Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg
@@ -1213,24 +1302,140 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                          40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.01    0.09    0.29   47.72 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.05    0.26   47.64 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
                                          i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_13__cg_EnLatched (net)
-                  0.09    0.00   47.72 ^ U4342/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.72   data arrival time
+                  0.05    0.00   47.64 ^ U4342/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.64   data arrival time
 
                           0.00    0.00   clock clk' (fall edge)
-                          6.21    6.21   clock network delay (propagated)
-                         -0.05    6.16   clock reconvergence pessimism
-                                  6.16 v U4342/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.16   clock gating hold time
-                                  6.16   data required time
+                          6.16    6.16   clock network delay (propagated)
+                         -0.05    6.10   clock reconvergence pessimism
+                                  6.10 v U4342/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.10   clock gating hold time
+                                  6.10   data required time
 -----------------------------------------------------------------------------
-                                  6.16   data required time
-                                -47.72   data arrival time
+                                  6.10   data required time
+                                -47.64   data arrival time
+-----------------------------------------------------------------------------
+                                 41.53   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4340 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.08    0.27   47.66 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_15__cg_EnLatched (net)
+                  0.08    0.00   47.66 ^ U4340/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.66   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.16    6.16   clock network delay (propagated)
+                         -0.05    6.10   clock reconvergence pessimism
+                                  6.10 v U4340/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.10   clock gating hold time
+                                  6.10   data required time
+-----------------------------------------------------------------------------
+                                  6.10   data required time
+                                -47.66   data arrival time
+-----------------------------------------------------------------------------
+                                 41.55   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_3__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4352 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_3__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.00    0.04    0.25   47.63 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_3__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_3__cg_EnLatched (net)
+                  0.04    0.00   47.63 ^ U4352/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.63   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.12    6.12   clock network delay (propagated)
+                         -0.05    6.07   clock reconvergence pessimism
+                                  6.07 v U4352/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.07   clock gating hold time
+                                  6.07   data required time
+-----------------------------------------------------------------------------
+                                  6.07   data required time
+                                -47.63   data arrival time
 -----------------------------------------------------------------------------
                                  41.56   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4349 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.05    0.25   47.63 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_6__cg_EnLatched (net)
+                  0.05    0.00   47.63 ^ U4349/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.63   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.12    6.12   clock network delay (propagated)
+                         -0.05    6.07   clock reconvergence pessimism
+                                  6.07 v U4349/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.07   clock gating hold time
+                                  6.07   data required time
+-----------------------------------------------------------------------------
+                                  6.07   data required time
+                                -47.63   data arrival time
+-----------------------------------------------------------------------------
+                                 41.56   slack (MET)
+
+
+Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_9__cg_EnLatched_reg
+            (positive level-sensitive latch clocked by clk)
+Endpoint: U4346 (rising clock gating-check end-point clocked by clk')
+Path Group: gated clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                         40.00   40.00   clock clk (rise edge)
+                          7.38   47.38   clock network delay (propagated)
+                  0.18    0.00   47.38 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_9__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.01    0.06    0.26   47.64 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_9__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_9__cg_EnLatched (net)
+                  0.06    0.00   47.64 ^ U4346/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 47.64   data arrival time
+
+                          0.00    0.00   clock clk' (fall edge)
+                          6.12    6.12   clock network delay (propagated)
+                         -0.05    6.07   clock reconvergence pessimism
+                                  6.07 v U4346/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.07   clock gating hold time
+                                  6.07   data required time
+-----------------------------------------------------------------------------
+                                  6.07   data required time
+                                -47.64   data arrival time
+-----------------------------------------------------------------------------
+                                 41.57   slack (MET)
 
 
 Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg
@@ -1242,81 +1447,23 @@ Path Type: min
 Fanout     Cap    Slew   Delay    Time   Description
 -----------------------------------------------------------------------------
                          40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.00    0.04    0.26   47.68 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+                          8.80   48.80   clock network delay (propagated)
+                  0.15    0.00   48.80 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
+     1    0.00    0.03    0.24   49.04 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
                                          i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_11__cg_EnLatched (net)
-                  0.04    0.00   47.68 ^ U4344/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.68   data arrival time
+                  0.03    0.00   49.04 ^ U4344/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                                 49.04   data arrival time
 
                           0.00    0.00   clock clk' (fall edge)
-                          6.07    6.07   clock network delay (propagated)
-                         -0.05    6.02   clock reconvergence pessimism
-                                  6.02 v U4344/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.02   clock gating hold time
-                                  6.02   data required time
+                          6.15    6.15   clock network delay (propagated)
+                         -0.05    6.11   clock reconvergence pessimism
+                                  6.11 v U4344/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
+                          0.00    6.11   clock gating hold time
+                                  6.11   data required time
 -----------------------------------------------------------------------------
-                                  6.02   data required time
-                                -47.68   data arrival time
+                                  6.11   data required time
+                                -49.04   data arrival time
 -----------------------------------------------------------------------------
-                                 41.66   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_1__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4339 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_1__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.01    0.07    0.28   47.70 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_1__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_1__cg_EnLatched (net)
-                  0.07    0.00   47.70 ^ U4339/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.70   data arrival time
-
-                          0.00    0.00   clock clk' (fall edge)
-                          6.07    6.07   clock network delay (propagated)
-                         -0.05    6.02   clock reconvergence pessimism
-                                  6.02 v U4339/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.02   clock gating hold time
-                                  6.02   data required time
------------------------------------------------------------------------------
-                                  6.02   data required time
-                                -47.70   data arrival time
------------------------------------------------------------------------------
-                                 41.68   slack (MET)
-
-
-Startpoint: i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_5__cg_EnLatched_reg
-            (positive level-sensitive latch clocked by clk)
-Endpoint: U4350 (rising clock gating-check end-point clocked by clk')
-Path Group: gated clock
-Path Type: min
-
-Fanout     Cap    Slew   Delay    Time   Description
------------------------------------------------------------------------------
-                         40.00   40.00   clock clk (rise edge)
-                          7.42   47.42   clock network delay (propagated)
-                  0.23    0.00   47.42 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_5__cg_EnLatched_reg/CLK (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-     1    0.01    0.05    0.26   47.68 ^ i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_5__cg_EnLatched_reg/Q (gf180mcu_osu_sc_gp12t3v3__dlat_1)
-                                         i_chip_core_soc_soc_core_ieu_dp_regf_regs_rows_5__cg_EnLatched (net)
-                  0.05    0.00   47.68 ^ U4350/A (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                                 47.68   data arrival time
-
-                          0.00    0.00   clock clk' (fall edge)
-                          6.05    6.05   clock network delay (propagated)
-                         -0.05    6.00   clock reconvergence pessimism
-                                  6.00 v U4350/B (gf180mcu_osu_sc_gp12t3v3__and2_1)
-                          0.00    6.00   clock gating hold time
-                                  6.00   data required time
------------------------------------------------------------------------------
-                                  6.00   data required time
-                                -47.68   data arrival time
------------------------------------------------------------------------------
-                                 41.69   slack (MET)
+                                 42.93   slack (MET)
 
 

@@ -1,7 +1,7 @@
 # CV-Wally RV32E Wafer.space tapeout
 
 This directory archives the `chip_top` design for the Wafer.space GF180MCU
-(`gf180mcuD`) 1×1 slot. The archived place-and-route job is `rv32e_q4080fp`.
+(`gf180mcuD`) 1×1 slot. The archived place-and-route job is `rv32e_oldnet_newlib_hm20`.
 The die is 3932 × 5122 µm and the clock constraint is 40 ns (25 MHz).
 
 The chip integrates the CV-Wally RV32E core, a UART monitor in boot ROM, a
@@ -99,17 +99,17 @@ at 25 MHz with divisor 41.
 2. **Place and route.** The recorded SiliconCompiler flow imports the
    synthesized design and runs OpenROAD 26Q2, then exports GDS with KLayout
    0.30.7. See [pnr_versions.txt](versions/pnr_versions.txt) for the pad-ring,
-   DC plugin, and PDK revisions, and [pnr_q4080fp.log](pnr/pnr_q4080fp.log) for
+   DC plugin, and PDK revisions, and [pnr_rv32e_oldnet_newlib_hm20.log](pnr/pnr_rv32e_oldnet_newlib_hm20.log) for
    the recorded stages. A rerun requires the external pad-ring and plugin
    workspaces, technology libraries, and job configuration.
 3. **Seal ring, fill, and density.** With the original P&R export accessible
    through SCP and the local Podman image
    `localhost/wafer-space-precheck:1.8.2-verified` available, run
-   `PNR_SOURCE='user@host:/path/to/workspace' bash tapeout/precheck/finalize.sh rv32e_q4080fp`
+   `PNR_SOURCE='user@host:/path/to/workspace' bash tapeout/precheck/finalize.sh rv32e_oldnet_newlib_hm20`
    from the repository root, replacing the example SCP location.
    The script fetches the raw GDS, adds the seal ring and
    fill, and runs the density deck. It writes `filled.gds`, logs, and
-   checksums under `~/rv32e_ws/precheck_182/final_rv32e_q4080fp/`. The broader
+   checksums under `~/rv32e_ws/precheck_182/final_rv32e_oldnet_newlib_hm20/`. The broader
    precheck was a separate run recorded in `precheck182.log`.
 
 ## Archived check results
@@ -118,13 +118,13 @@ at 25 MHz with divisor 41.
   [Wafer.space precheck](precheck/precheck182.log) reports successful
   completion, with zero violations in the KLayout DRC run.
 - The archived P&R reports show setup worst slack of 0.00 ns and hold
-  worst slack of +0.000611 ns, with zero reported setup and hold violations
+  worst slack of +0.125402 ns, with zero reported setup and hold violations
   and zero total negative slack. The asynchronous UART RX path from
   `input_PAD[0]` to the first UART input synchronizer register is constrained
-  as a false path in [chip_top_qn.sdc](pnr/chip_top_qn.sdc).
+  as a false path in [chip_top_pnr.sdc](pnr/chip_top_pnr.sdc).
   The [hold violation report](pnr/reports/timing/hold.failing.rpt)
   reports no failing paths.
-  The [P&R summary](pnr/pnr_q4080fp.log) still reports 29 unconstrained
+  The [P&R summary](pnr/pnr_rv32e_oldnet_newlib_hm20.log) still reports 29 unconstrained
   endpoints in the final view. The final metrics also report 42 overdriven
   nets and 1001 STA-1650 SPEF annotation warnings.
   Review these timing results independently of the layout precheck.
