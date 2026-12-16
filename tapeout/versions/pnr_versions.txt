@@ -9,9 +9,15 @@ DC plugin repository commit:
 
 OpenROAD release: 26Q2
 
-Wafer.space precheck: 1.8.2
+Wafer.space precheck: 1.8.3
 PDK: gf180mcuD
-PDK revision:
+Precheck PDK revision:
+354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+
+I/O cell layout PDK revision:
+354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+
+Seal ring and fill PDK revision:
 90e033ba34bd5ee3091c8ea0d61c04c5f038fd74
 
 Synthesis standard-cell library revision:

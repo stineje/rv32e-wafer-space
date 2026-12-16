@@ -2,8 +2,16 @@
 # usage: finalize.sh <job>
 set -euo pipefail
 JOB=$1; IMG=localhost/wafer-space-precheck:1.8.2-verified
-D=$HOME/rv32e_ws/precheck_182/final_$JOB; mkdir -p $D; cd $D
-scp ${PNR_SOURCE:?Set PNR_SOURCE}/sc-dc-padring-osu1/build/chip_top/$JOB/write.gds/0/outputs/chip_top.gds.gz .
+D=$HOME/rv32e_ws/precheck_182/final_$JOB
+mkdir -p "$(dirname "$D")"
+mkdir "$D"
+cd "$D"
+if [ "$JOB" = "rv32e_oldnet_newlib_hm20" ]; then
+    scp "${PNR_SOURCE:?Set PNR_SOURCE}/sc-dc-padring-osu1/work/iofix_write_gds/outputs/chip_top.gds.gz" .
+    echo "5016275c18f19f25f6b347334d41aadb21a09a3cbd51ae57e3189ac5549def18  chip_top.gds.gz" | sha256sum -c -
+else
+    scp ${PNR_SOURCE:?Set PNR_SOURCE}/sc-dc-padring-osu1/build/chip_top/$JOB/write.gds/0/outputs/chip_top.gds.gz .
+fi
 sha256sum chip_top.gds.gz | tee raw.sha256
 podman run --rm --network=none -v $D:/w:rw $IMG sh -c '
 set -e; T=$PDK_ROOT/$PDK/libs.tech/klayout/tech

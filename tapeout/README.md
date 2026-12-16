@@ -34,7 +34,7 @@ gzip -dc tapeout/gds/chip_top.gds.gz | shasum -a 256
 
 Compare the last digest with [chip_top.gds.sha256](gds/chip_top.gds.sha256)
 and [filled.sha256](precheck/filled.sha256). That digest also appears as
-the input hash in [precheck182.log](precheck/precheck182.log).
+the input hash in [precheck183.log](precheck/precheck183.log).
 [raw.sha256](precheck/raw.sha256) records the earlier, unfilled P&R export.
 
 ## Boot and UART
@@ -110,12 +110,12 @@ at 25 MHz with divisor 41.
    The script fetches the raw GDS, adds the seal ring and
    fill, and runs the density deck. It writes `filled.gds`, logs, and
    checksums under `~/rv32e_ws/precheck_182/final_rv32e_oldnet_newlib_hm20/`. The broader
-   precheck was a separate run recorded in `precheck182.log`.
+   precheck was a separate run recorded in `precheck183.log`.
 
 ## Archived check results
 
 - The [density run](precheck/density.log) reports zero violations. The
-  [Wafer.space precheck](precheck/precheck182.log) reports successful
+  [Wafer.space precheck](precheck/precheck183.log) reports successful
   completion, with zero violations in the KLayout DRC run.
 - The archived P&R reports show setup worst slack of 0.00 ns and hold
   worst slack of +0.125402 ns, with zero reported setup and hold violations
