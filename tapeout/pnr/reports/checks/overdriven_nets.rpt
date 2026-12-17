@@ -1,6 +1,10 @@
-[WARNING RSZ-0024] found 42 overdriven nets.
+[WARNING RSZ-0024] found 50 overdriven nets.
  analog_PAD[0]
  analog_PAD[1]
+ analog_PAD[2]
+ analog_PAD[3]
+ analog_PAD[4]
+ analog_PAD[5]
  bidir_PAD[0]
  bidir_PAD[10]
  bidir_PAD[11]
@@ -35,6 +39,10 @@
  bidir_PAD[38]
  bidir_PAD[39]
  bidir_PAD[3]
+ bidir_PAD[40]
+ bidir_PAD[41]
+ bidir_PAD[42]
+ bidir_PAD[43]
  bidir_PAD[4]
  bidir_PAD[5]
  bidir_PAD[6]

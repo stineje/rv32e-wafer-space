@@ -3,46 +3,46 @@ min_delay/hold group clk
                                      Required  Actual
 Endpoint                               Delay   Delay   Slack
 ------------------------------------------------------------
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__0_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.39    8.51    0.13 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxtimeoutcnt_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.27    8.41    0.14 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__1_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.39    8.56    0.17 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txbitssent_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.27    8.44    0.17 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/txoversampledcnt_reg_2_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.27    8.44    0.17 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/inputsync_sync_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.26    8.43    0.17 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/baudcount_reg_12_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.23    8.41    0.18 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_14__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.39    8.57    0.18 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_5__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.39    8.57    0.18 (MET)
-i_chip_core_soc_soc_uncoregen_uncore_uartgen_uart_uartPC/rxfifo_reg_15__5_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    8.39    8.57    0.19 (MET)
+i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_19_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.22    7.39    0.17 (MET)
+i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_24_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    6.79    6.96    0.18 (MET)
+i_chip_core_soc_soc_core_ifu_AlignedInstrRawDFlop_q_reg_29_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.11    7.29    0.18 (MET)
+i_chip_core_soc_soc_core_ieu_c_RdEReg_q_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.22    7.40    0.18 (MET)
+i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_0_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.22    7.42    0.19 (MET)
+i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_4_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.13    7.34    0.21 (MET)
+i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_52__data_reg_8_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.05    7.26    0.21 (MET)
+i_chip_core_soc_soc_core_ieu_c_controlregE_q_reg_36_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    6.87    7.09    0.22 (MET)
+i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_24_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    7.20    7.42    0.22 (MET)
+i_chip_core_soc_soc_core_lsu_bus_passthrough_ahbinterface_genblk2_wdreg_q_reg_15_/D (gf180mcu_osu_sc_gp12t3v3__dff_1)    6.69    6.91    0.22 (MET)
 
 min_delay/hold group asynchronous
 
                                      Required  Actual
 Endpoint                               Delay   Delay   Slack
 ------------------------------------------------------------
-i_chip_core_soc_ext_sram_HRDATA_reg_11_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.46   10.20    1.73 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_7_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.48   10.38    1.90 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_25_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.46   10.40    1.94 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_10_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.46   10.40    1.94 (MET)
-i_chip_core_soc_ext_sram_write_data_reg_18_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.50   10.56    2.07 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_3_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.48   10.61    2.13 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_19_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.46   10.59    2.13 (MET)
-i_chip_core_soc_ext_sram_word_addr_reg_0_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.45   10.61    2.16 (MET)
-i_chip_core_soc_ext_sram_write_data_reg_13_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    8.59   10.79    2.19 (MET)
-i_chip_core_soc_ext_sram_HRDATA_reg_26_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    7.82   10.03    2.21 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_0_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    7.20    7.81    0.61 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_26_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    7.14    7.76    0.62 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_6_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.88    7.53    0.65 (MET)
+i_chip_core_soc_ext_sram_write_data_reg_30_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    7.20    7.97    0.77 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_13_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.81    7.76    0.95 (MET)
+i_chip_core_soc_ext_sram_write_data_reg_26_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.81    7.76    0.95 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_10_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.81    7.76    0.95 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_2_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.80    7.76    0.95 (MET)
+i_chip_core_soc_ext_sram_write_data_reg_25_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.84    7.92    1.08 (MET)
+i_chip_core_soc_ext_sram_HRDATA_reg_5_/R (gf180mcu_osu_sc_gp12t3v3__dffsr_1)    6.66    7.75    1.09 (MET)
 
 min_delay/hold group gated clock
 
                                      Required  Actual
 Endpoint                               Delay   Delay   Slack
 ------------------------------------------------------------
-U4348/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.21   47.63   41.42 (MET)
-U4343/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.21   47.64   41.43 (MET)
-U4351/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.21   47.64   41.43 (MET)
-U4347/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.10   47.63   41.53 (MET)
-U4342/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.10   47.64   41.53 (MET)
-U4340/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.10   47.66   41.55 (MET)
-U4352/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.07   47.63   41.56 (MET)
-U4349/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.07   47.63   41.56 (MET)
-U4346/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.07   47.64   41.57 (MET)
-U4344/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    6.11   49.04   42.93 (MET)
+U4347/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.32   46.74   41.41 (MET)
+U4352/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.64   41.42 (MET)
+U4344/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.64   41.42 (MET)
+U4346/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.65   41.43 (MET)
+U4345/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.67   41.44 (MET)
+U4353/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.35   46.85   41.51 (MET)
+U4339/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.35   46.86   41.52 (MET)
+U4343/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.16   46.73   41.57 (MET)
+U4348/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.85   41.62 (MET)
+U4349/A (gf180mcu_osu_sc_gp12t3v3__and2_1)    5.22   46.85   41.63 (MET)
 

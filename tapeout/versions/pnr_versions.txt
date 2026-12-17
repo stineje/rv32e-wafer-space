@@ -1,16 +1,19 @@
-PNR job: rv32e_oldnet_newlib_hm20
+PNR job: rv32e_half_20261216b
 
 Pad ring repository base commit:
 0397791ec12ee280ed2575016c2b0113a5ada6ba
 
-
-DC plugin repository commit:
+DC plugin repository base commit:
 06aa98e6db33bd2ba8c8f430d765e749c9d6e44c
 
 OpenROAD release: 26Q2
 
+KLayout release: 0.30.7
+
 Wafer.space precheck: 1.8.3
+
 PDK: gf180mcuD
+
 Precheck PDK revision:
 354ca965b3ea7bc881dc849e27f00d1e1d7a2376
 
@@ -21,7 +24,7 @@ Seal ring and fill PDK revision:
 90e033ba34bd5ee3091c8ea0d61c04c5f038fd74
 
 Synthesis standard-cell library revision:
-f0b435f
+f0b435f4cc30c8c5728307660e31cf500be96bf0
 
 P&R standard-cell library revision:
 73662aef959ca3cc5c995e9e4134b80fb1b15d0a
@@ -29,10 +32,10 @@ P&R standard-cell library revision:
 Standard-cell library: gf180mcu_osu_sc_gp12t3v3
 
 P&R configuration:
---slot 1x1
+--slot 0p5x1
 --no-sram
---core-area 442 442 3490 4080
 --max-wire-length 200
 --antenna-wire-limit 150
 --post-route-repair
 --hold-margin 0.2
+gpl_timing_driven false

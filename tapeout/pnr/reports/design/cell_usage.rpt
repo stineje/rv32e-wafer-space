@@ -1,61 +1,61 @@
 Cell type report:                       Count       Area
   Macro                                     5  124201.90
-  Input pad                                14  367500.00
-  Input/output pad                         42 1102500.00
-  Power pad                                18  472500.00
-  Pad spacer                             1062 3328500.00
+  Input pad                                 6  157500.00
+  Input/output pad                         50 1312500.00
+  Power pad                                16  420000.00
+  Pad spacer                              774 1983800.00
   Endcap cell                               4  504100.00
-  Fill cell                            239360 9757497.96
-  Tie cell                                375    7560.00
-  Buffer                                    1      27.72
-  Clock buffer                           1387   55540.80
-  Timing Repair Buffer                   8700  302687.28
-  Inverter                               1090   23441.04
-  Clock inverter                          415   38314.08
+  Fill cell                             94282 3206301.84
+  Tie cell                                387    7801.92
+  Buffer                                   50    2852.64
+  Clock buffer                           1042   41106.24
+  Timing Repair Buffer                   7729  277303.32
+  Inverter                                992   20245.68
+  Clock inverter                          233   22863.96
   Sequential cell                        3719  410923.80
   Multi-Input combinational cell        13363  463501.08
-  Total                                269555 16958795.66
+  Total                                122652 8955002.38
 
 Cell instance report:
-  gf180mcu_fd_io__asig_5p0                  2   52500.00
+  gf180mcu_fd_io__asig_5p0                  6  157500.00
   gf180mcu_ws_ip__logo                      1   20520.56
   gf180mcu_ws_ip__marker                    1   60025.00
   gf180mcu_ws_ip__project_id                1   11632.25
   gf180mcu_ws_ip__qrcode_id                 1   20391.84
   gf180mcu_ws_ip__shuttle_id                1   11632.25
-  gf180mcu_fd_io__bi_24t                   40 1050000.00
+  gf180mcu_fd_io__bi_24t                   44 1155000.00
   gf180mcu_osu_sc_gp12t3v3__and2_1         60    2116.80
   gf180mcu_osu_sc_gp12t3v3__aoi21_1       581   20497.68
   gf180mcu_osu_sc_gp12t3v3__aoi22_1      1900   86184.00
   gf180mcu_fd_io__cor                       4  504100.00
-  gf180mcu_osu_sc_gp12t3v3__buf_1        1761   48814.92
+  gf180mcu_osu_sc_gp12t3v3__buf_1        1597   44268.84
   gf180mcu_fd_io__dvdd                      8  210000.00
-  gf180mcu_fd_io__dvss                     10  262500.00
-  gf180mcu_osu_sc_gp12t3v3__buf_2        4967  175235.76
-  gf180mcu_fd_io__fill1                    58   20300.00
-  gf180mcu_osu_sc_gp12t3v3__buf_4        1245   59610.60
-  gf180mcu_fd_io__fill5                    78  136500.00
-  gf180mcu_osu_sc_gp12t3v3__buf_8          43    3250.80
-  gf180mcu_fd_io__fill10                  906 3171000.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_1     1199   33236.28
-  gf180mcu_fd_io__fillnc                   20     700.00
-  gf180mcu_fd_io__in_c                     13  341250.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_2      293   10337.04
+  gf180mcu_fd_io__dvss                      8  210000.00
+  gf180mcu_osu_sc_gp12t3v3__buf_2        4511  159148.08
+  gf180mcu_fd_io__fill1                   154   53900.00
+  gf180mcu_osu_sc_gp12t3v3__buf_4        1429   68420.52
+  gf180mcu_fd_io__fill5                    58  101500.00
+  gf180mcu_osu_sc_gp12t3v3__buf_8         116    8769.60
+  gf180mcu_fd_io__fill10                  522 1827000.00
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_1      588   16299.36
+  gf180mcu_fd_io__fillnc                   40    1400.00
+  gf180mcu_fd_io__in_c                      5  131250.00
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_2      271    9560.88
   gf180mcu_fd_io__in_s                      1   26250.00
-  gf180mcu_osu_sc_gp12t3v3__clkbuf_4      580   27770.40
-  gf180mcu_osu_sc_gp12t3v3__clkinv_1     1021   20583.36
-  gf180mcu_osu_sc_gp12t3v3__clkinv_16     230   28980.00
-  gf180mcu_osu_sc_gp12t3v3__clkinv_2       54    1496.88
-  gf180mcu_osu_sc_gp12t3v3__clkinv_4      113    4556.16
-  gf180mcu_osu_sc_gp12t3v3__clkinv_8       87    6138.72
+  gf180mcu_osu_sc_gp12t3v3__clkbuf_4      309   14794.92
+  gf180mcu_osu_sc_gp12t3v3__clkinv_1      994   20039.04
+  gf180mcu_osu_sc_gp12t3v3__clkinv_16     158   19908.00
+  gf180mcu_osu_sc_gp12t3v3__clkinv_2       33     914.76
+  gf180mcu_osu_sc_gp12t3v3__clkinv_4       19     766.08
+  gf180mcu_osu_sc_gp12t3v3__clkinv_8       21    1481.76
   gf180mcu_osu_sc_gp12t3v3__dff_1        3114  353127.60
   gf180mcu_osu_sc_gp12t3v3__dffsr_1       110   19126.80
   gf180mcu_osu_sc_gp12t3v3__dlat_1        495   38669.40
-  gf180mcu_osu_sc_gp12t3v3__fill_1       6867   17304.84
-  gf180mcu_osu_sc_gp12t3v3__fill_16    208888 9475159.68
-  gf180mcu_osu_sc_gp12t3v3__fill_2      12196   61467.84
-  gf180mcu_osu_sc_gp12t3v3__fill_4       6662   83941.20
-  gf180mcu_osu_sc_gp12t3v3__fill_8       4747  119624.40
+  gf180mcu_osu_sc_gp12t3v3__fill_1       6699   16881.48
+  gf180mcu_osu_sc_gp12t3v3__fill_16     64572 2928985.92
+  gf180mcu_osu_sc_gp12t3v3__fill_2      11876   59855.04
+  gf180mcu_osu_sc_gp12t3v3__fill_4       6351   80022.60
+  gf180mcu_osu_sc_gp12t3v3__fill_8       4784  120556.80
   gf180mcu_osu_sc_gp12t3v3__mux2_1       2919  117694.08
   gf180mcu_osu_sc_gp12t3v3__nand2_1      2359   65391.48
   gf180mcu_osu_sc_gp12t3v3__nor2_1       2742   69098.40
@@ -64,6 +64,6 @@ Cell instance report:
   gf180mcu_osu_sc_gp12t3v3__oai31_1       471   20177.64
   gf180mcu_osu_sc_gp12t3v3__or2_1         833   27289.08
   gf180mcu_osu_sc_gp12t3v3__tieh          167    3366.72
-  gf180mcu_osu_sc_gp12t3v3__tiel          208    4193.28
+  gf180mcu_osu_sc_gp12t3v3__tiel          220    4435.20
   gf180mcu_osu_sc_gp12t3v3__xnor2_1         4     211.68
   gf180mcu_osu_sc_gp12t3v3__xor2_1         10     529.20

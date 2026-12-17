@@ -1,7 +1,7 @@
 Clock clk
- 9.1583 source latency i_chip_core_soc_soc_core_lsu_ReadDataMWReg_q_reg_10_/CLK ^
--6.8552 target latency i_chip_core_soc_soc_core_ieu_dp_regf_rf_reg_3__10_/CLK v
--0.0475 CRPR
+ 7.9815 source latency i_chip_core_soc_soc_uncoregen_uncore_ram_ram/gen_word_15__data_reg_7_/CLK ^
+-6.3072 target latency i_chip_core_soc_soc_core_ifu_bus_passthrough_ahbinterface_genblk1_fb_q_reg_7_/CLK ^
+-0.0182 CRPR
 --------------
- 2.2555 setup skew
+ 1.6561 setup skew
 

@@ -1,11 +1,11 @@
 {
     "chip_top": {
         "module": "chip_top",
-        "cellarea": 16958800.0,
-        "cellcount": 269555,
+        "cellarea": 8955000.0,
+        "cellcount": 122652,
         "macroarea": 124202,
         "macrocount": 5,
-        "stdcellarea": 1301995.62,
-        "stdcellcount": 29050
+        "stdcellarea": 1246598.46,
+        "stdcellcount": 27515
     }
 }

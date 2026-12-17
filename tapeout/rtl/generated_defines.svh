@@ -1,2 +1,2 @@
-`define SLOT_1X1
+`define SLOT_0P5X1
 `define SRAM_gf180mcu_fd_ip_sram
