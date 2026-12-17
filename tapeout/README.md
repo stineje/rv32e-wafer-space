@@ -104,13 +104,22 @@ at 25 MHz with divisor 41.
    DC plugin, and PDK revisions, and [pnr_rv32e_half_20261216b.log](pnr/pnr_rv32e_half_20261216b.log) for
    the recorded stages. A rerun requires the external pad-ring and plugin
    workspaces, technology libraries, and job configuration.
+   Set `PADRING_RUNNER` to the absolute path of the external
+   `run_chip_top.py` when using `pnr/run_gpl_notiming.py`.
 3. **Seal ring, fill, and density.** With the raw P&R GDS at
    `../raw/chip_top.gds`, relative to the script directory, and the local
    Podman image `localhost/wafer-space-precheck:1.8.2-verified` available,
    run `bash tapeout/precheck/finalize.sh` from the repository root.
    The script adds the seal ring and fill, and runs the density deck.
    It writes `filled.gds`, logs, and checksums next to the script.
-   The broader precheck was a separate run recorded in `precheck183.log`.
+   Set `FINALIZE_IMAGE` to use an equivalent local image containing
+   the recorded seal-ring and fill PDK revision.
+   For the broader precheck, set `PDK_DIR` to the installed PDK revision
+   `354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, containing `gf180mcuD`.
+   Copy `run_precheck.sh` or `run_precheck_cob.sh` into a separate
+   working directory containing `filled.gds`, then run the selected
+   script with Bash. The archived results are recorded in
+   `precheck183.log` and `precheck183_cob.log`.
 
 ## Archived check results
 

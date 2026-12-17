@@ -3,7 +3,7 @@ set -euo pipefail
 
 D=$(cd "$(dirname "$0")" && pwd)
 RAW="$D/../raw/chip_top.gds"
-IMG=localhost/wafer-space-precheck:1.8.2-verified
+IMG="${FINALIZE_IMAGE:-localhost/wafer-space-precheck:1.8.2-verified}"
 
 cd "$D"
 

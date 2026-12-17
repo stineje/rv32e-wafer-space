@@ -1,10 +1,14 @@
 #!/bin/bash
 
+: "${PDK_DIR:?Set PDK_DIR to the required PDK directory}"
+PDK_DIR=$(realpath -e "$PDK_DIR") || exit 1
+test -d "$PDK_DIR/gf180mcuD" || exit 1
+
 cd "$(dirname "$0")" || exit 1
 
 podman run --rm --network=none --pull=never \
     -v "$PWD:/data:rw" \
-    -v "$HOME/rv32e_ws/pdk_354ca965/ciel/gf180mcu/versions/354ca965b3ea7bc881dc849e27f00d1e1d7a2376:/pdk:ro" \
+    -v "$PDK_DIR:/pdk:ro" \
     -e PDK_ROOT=/pdk \
     -e PDK=gf180mcuD \
     "ghcr.io/wafer-space/gf180mcu-precheck:1.8.3" \

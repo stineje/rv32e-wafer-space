@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 
-runner = Path.home() / "sc-dc-padring-osu1/examples/run_chip_top.py"
+runner = Path(os.environ["PADRING_RUNNER"]).expanduser().resolve()
 
 source = runner.read_text()
 
