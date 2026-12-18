@@ -14,8 +14,7 @@
 
 #define UART(reg) (*(volatile unsigned char *)(0x10000000u + (reg)))
 
-static void uart_init(unsigned divisor)
-{
+static void uart_init(unsigned divisor) {
     UART(1) = 0;
     UART(3) = 0x80;
     UART(0) = divisor & 0xff;
@@ -23,20 +22,17 @@ static void uart_init(unsigned divisor)
     UART(3) = 0x03;
 }
 
-static void putc_uart(unsigned char c)
-{
+static void putc_uart(unsigned char c) {
     while (!(UART(5) & 0x20)) {}
     UART(0) = c;
 }
 
-static unsigned char getc_uart(void)
-{
+static unsigned char getc_uart(void) {
     while (!(UART(5) & 0x01)) {}
     return UART(0);
 }
 
-static void print(const char *s)
-{
+static void print(const char *s) {
     while (*s) putc_uart(*s++);
 }
 
@@ -45,13 +41,11 @@ static void print(const char *s)
 #define SCRATCH_TEST_WORD (*(volatile unsigned *)0x80000000u)
 #define BYTE(addr) (*(volatile unsigned char *)(addr))
 
-static void newline(void)
-{
+static void newline(void) {
     print("\r\n");
 }
 
-static int read_line(char *line, unsigned capacity)
-{
+static int read_line(char *line, unsigned capacity) {
     unsigned used = 0;
     for (;;) {
         unsigned char c = getc_uart();
@@ -84,8 +78,7 @@ static int read_line(char *line, unsigned capacity)
     }
 }
 
-static char *token(char **rest)
-{
+static char *token(char **rest) {
     char *p = *rest;
     while (*p == ' ') ++p;
     char *begin = p;
@@ -98,22 +91,19 @@ static char *token(char **rest)
     return begin;
 }
 
-static int same(const char *a, const char *b)
-{
+static int same(const char *a, const char *b) {
     while (*a && *a == *b) { ++a; ++b; }
     return *a == *b;
 }
 
-static int digit(char c)
-{
+static int digit(char c) {
     if (c >= '0' && c <= '9') return c - '0';
     if (c >= 'A' && c <= 'F') return c - 'A' + 10;
     if (c >= 'a' && c <= 'f') return c - 'a' + 10;
     return -1;
 }
 
-static int hex(const char *s, unsigned *out)
-{
+static int hex(const char *s, unsigned *out) {
     if (s[0] == '0' && s[1] == 'X') s += 2;
     unsigned value = 0;
     unsigned count = 0;
@@ -126,21 +116,18 @@ static int hex(const char *s, unsigned *out)
     return count != 0;
 }
 
-static void show_hex(unsigned value, unsigned digits)
-{
+static void show_hex(unsigned value, unsigned digits) {
     while (digits) {
         unsigned nibble = (value >> (--digits << 2)) & 15;
         putc_uart(nibble < 10 ? '0' + nibble : 'A' + nibble - 10);
     }
 }
 
-static int in_range(unsigned first, unsigned last, unsigned begin, unsigned end)
-{
+static int in_range(unsigned first, unsigned last, unsigned begin, unsigned end) {
     return first >= begin && first <= last && last < end;
 }
 
-static void dump(unsigned first, unsigned last)
-{
+static void dump(unsigned first, unsigned last) {
     while (first <= last) {
         show_hex(first, 8);
         putc_uart(' ');
@@ -154,8 +141,7 @@ static void dump(unsigned first, unsigned last)
 }
 
 // The linker reserves this word below the stack.
-static void test_scratchpad(void)
-{
+static void test_scratchpad(void) {
     SCRATCH_TEST_WORD = 0xA55A3CC3u;
     unsigned first = SCRATCH_TEST_WORD;
     SCRATCH_TEST_WORD = 0x5AA5C33Cu;
@@ -169,15 +155,13 @@ static void test_scratchpad(void)
 #define APP_END   0x80010000u
 #define RECORD_DATA_MAX 8u
 
-static int record_byte(const char *text)
-{
+static int record_byte(const char *text) {
     int high = digit(text[0]), low = digit(text[1]);
     return high < 0 || low < 0 ? -1 : high * 16 + low;
 }
 
 // Accept checked S3 records of up to eight data bytes and an S7 terminator.
-static unsigned load(void)
-{
+static unsigned load(void) {
     char line[14 + 2 * RECORD_DATA_MAX];
     int wrote_data = 0;
     print("Send S3/S7 records (8 data bytes max). Ctrl-C aborts.\r\n");
@@ -227,8 +211,7 @@ bad_record:
 }
 #endif
 
-void monitor(unsigned baud_divisor)
-{
+void monitor(unsigned baud_divisor) {
     uart_init(baud_divisor);
     UART(2) = 0x07; // Enable and clear both UART FIFOs.
     print("\r\nCV-Wally RV32E Monitor\r\n"
